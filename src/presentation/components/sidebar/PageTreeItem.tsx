@@ -106,8 +106,8 @@ export function PageTreeItem({
         className={clsx(
           'group flex items-center justify-between py-1.5 pr-2 rounded-lg text-sm font-medium transition-colors cursor-pointer',
           isActive
-            ? 'bg-brand-50 text-brand-700 dark:bg-brand-900/30 dark:text-brand-300'
-            : 'text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800/60',
+            ? 'bg-[#e0f8ff] text-[#0092d6] dark:bg-[#3c4557] dark:text-[#52d1f4] font-semibold shadow-xs'
+            : 'text-[#333333] hover:bg-[#1F23290D] dark:text-[#e2e9f2] dark:hover:bg-[#2b394c]',
         )}
       >
         <div className="flex items-center gap-1.5 overflow-hidden flex-1 mr-2">

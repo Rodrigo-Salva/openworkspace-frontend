@@ -42,18 +42,18 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center p-4 bg-gradient-to-br from-gray-50 via-gray-100 to-brand-50/30 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950">
-      <div className="w-full max-w-md bg-white dark:bg-gray-900 rounded-3xl shadow-xl border border-gray-200/80 dark:border-gray-800 p-8">
+    <div className="min-h-screen w-full flex items-center justify-center p-4 bg-[#F7F8FC] dark:bg-[#1a202c]">
+      <div className="w-full max-w-[380px] bg-white dark:bg-[#232b38] rounded-2xl shadow-lg border border-[#1F232918] dark:border-[#384967] p-8">
         {/* Brand Logo & Header */}
-        <div className="text-center mb-8">
-          <div className="inline-flex w-12 h-12 rounded-2xl bg-gradient-to-tr from-brand-600 to-indigo-500 text-white items-center justify-center font-extrabold text-xl shadow-lg shadow-brand-500/25 mb-3">
-            AF
+        <div className="text-center mb-6">
+          <div className="inline-flex w-12 h-12 rounded-xl bg-transparent items-center justify-center mb-2">
+            <img src="/appflowy.svg" alt="AppFlowy Logo" className="w-10 h-10 object-contain" />
           </div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100 tracking-tight">
-            Iniciar sesión en AppFlowy
+          <h1 className="text-xl font-bold text-[#333333] dark:text-[#e2e9f2] tracking-tight">
+            Welcome to AppFlowy
           </h1>
-          <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-            Tu espacio de trabajo colaborativo todo en uno
+          <p className="text-xs text-[#828282] dark:text-[#87a0bf] mt-1">
+            Tu espacio de trabajo colaborativo seguro y privado
           </p>
         </div>
 
@@ -128,7 +128,7 @@ export default function LoginPage() {
                 <div className="flex justify-end mt-1.5">
                   <Link
                     href="/recover"
-                    className="text-[11px] text-brand-600 dark:text-brand-400 hover:underline"
+                    className="text-[11px] text-[#0092d6] dark:text-[#52d1f4] hover:underline"
                   >
                     ¿Olvidaste tu contraseña?
                   </Link>
@@ -144,12 +144,12 @@ export default function LoginPage() {
         )}
 
         {/* Footer Link */}
-        <div className="mt-8 pt-6 border-t border-gray-100 dark:border-gray-800 text-center">
-          <p className="text-xs text-gray-500 dark:text-gray-400">
+        <div className="mt-8 pt-6 border-t border-[#1F232914] dark:border-[#384967] text-center">
+          <p className="text-xs text-[#828282] dark:text-[#87a0bf]">
             ¿No tienes una cuenta aún?{' '}
             <Link
               href="/signup"
-              className="font-semibold text-brand-600 dark:text-brand-400 hover:underline"
+              className="font-semibold text-[#0092d6] dark:text-[#52d1f4] hover:underline"
             >
               Regístrate gratis
             </Link>

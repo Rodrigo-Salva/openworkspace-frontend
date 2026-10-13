@@ -1,7 +1,10 @@
 import type { Config } from 'tailwindcss';
 
+const colors = require('./tailwind/colors.cjs');
+const boxShadow = require('./tailwind/box-shadow.cjs');
+
 const config: Config = {
-  darkMode: ['class'],
+  darkMode: ['class', '[data-dark-mode="true"]'],
   content: [
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
@@ -11,18 +14,41 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        ...colors,
         brand: {
-          50: '#eef2ff',
-          100: '#e0e7ff',
-          200: '#c7d2fe',
-          300: '#a5b4fc',
-          400: '#818cf8',
-          500: '#6366f1',
-          600: '#4f46e5',
-          700: '#4338ca',
-          800: '#3730a3',
-          900: '#312e81',
+          50: '#f2fcff',
+          100: '#e0f8ff',
+          200: '#c2f2ff',
+          300: '#8ee5fd',
+          400: '#52d1f4',
+          500: '#00bcf0', // Official AppFlowy Cyan Primary
+          600: '#009fd1',
+          700: '#0079a5',
+          800: '#00597a',
+          900: '#003d4d',
         },
+      },
+      boxShadow,
+      borderRadius: {
+        100: '4px',
+        200: '6px',
+        300: '8px',
+        400: '12px',
+        500: '16px',
+        600: '20px',
+      },
+      padding: {
+        100: '4px',
+        200: '6px',
+        300: '8px',
+        400: '12px',
+        500: '16px',
+        600: '20px',
+        xs: '4px',
+        sm: '6px',
+        md: '12px',
+        lg: '16px',
+        xl: '20px',
       },
       fontFamily: {
         sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],

@@ -63,11 +63,11 @@ export function QuickNotesModal() {
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="fixed inset-0 bg-black/50 backdrop-blur-sm" onClick={toggleQuickNotes} />
 
-      <div className="relative w-full max-w-lg bg-white dark:bg-gray-900 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-800 p-6 z-10">
-        <div className="flex items-center justify-between pb-3 border-b border-gray-100 dark:border-gray-800">
+      <div className="relative w-full max-w-lg bg-white dark:bg-[#232b38] rounded-2xl shadow-2xl border border-[#1F232918] dark:border-[#384967] p-6 z-10">
+        <div className="flex items-center justify-between pb-3 border-b border-[#1F232914] dark:border-[#384967]">
           <div className="flex items-center gap-2">
             <StickyNote className="w-5 h-5 text-amber-500" />
-            <h3 className="text-base font-bold text-gray-900 dark:text-gray-100">
+            <h3 className="text-base font-bold text-[#333333] dark:text-[#e2e9f2]">
               Notas Rápidas
             </h3>
           </div>
@@ -83,7 +83,7 @@ export function QuickNotesModal() {
             value={newNoteText}
             onChange={(e) => setNewNoteText(e.target.value)}
             placeholder="Escribe una idea o recordatorio rápido..."
-            className="flex-1 text-xs bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg px-3.5 py-2 outline-none focus:ring-1 focus:ring-brand-500"
+            className="flex-1 text-xs bg-gray-50 dark:bg-[#1a202c] border border-[#1F232918] dark:border-[#384967] rounded-lg px-3.5 py-2 outline-none focus:ring-1 focus:ring-[#00bcf0] text-[#333333] dark:text-[#e2e9f2]"
             autoFocus
           />
           <Button type="submit" size="sm" isLoading={isLoading} disabled={!newNoteText.trim()}>

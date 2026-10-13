@@ -104,33 +104,33 @@ export function Sidebar() {
 
   return (
     <>
-      <aside className="w-64 h-screen bg-gray-50/70 dark:bg-gray-900/80 border-r border-gray-200 dark:border-gray-800 flex flex-col shrink-0 select-none z-20">
+      <aside className="w-64 h-screen bg-[#F7F8FC] dark:bg-[#232b38] border-r border-[#1F232918] dark:border-[#384967] flex flex-col shrink-0 select-none z-20">
         {/* Workspace Switcher Header */}
-        <div className="p-3 border-b border-gray-200/60 dark:border-gray-800 relative">
+        <div className="p-3 border-b border-[#1F232914] dark:border-[#384967] relative">
           <div
             onClick={() => setWorkspaceDropdownOpen(!isWorkspaceDropdownOpen)}
-            className="flex items-center justify-between p-2 rounded-lg hover:bg-gray-200/60 dark:hover:bg-gray-800 cursor-pointer transition-colors"
+            className="flex items-center justify-between p-2 rounded-lg hover:bg-[#1F23290D] dark:hover:bg-[#2b394c] cursor-pointer transition-colors"
           >
             <div className="flex items-center gap-2.5 overflow-hidden">
-              <div className="w-7 h-7 rounded-lg bg-brand-600 text-white flex items-center justify-center font-bold text-xs shadow-sm">
-                {activeWorkspace?.workspaceName?.substring(0, 2).toUpperCase() || 'AF'}
+              <div className="w-7 h-7 rounded-lg bg-[#00bcf0] text-white flex items-center justify-center font-bold text-xs shadow-sm overflow-hidden shrink-0">
+                <img src="/appflowy.svg" alt="AppFlowy" className="w-5 h-5 object-contain" />
               </div>
               <div className="overflow-hidden">
-                <h2 className="text-xs font-bold text-gray-900 dark:text-gray-100 truncate">
+                <h2 className="text-xs font-bold text-[#333333] dark:text-[#e2e9f2] truncate">
                   {activeWorkspace?.workspaceName || 'Mi Espacio'}
                 </h2>
-                <p className="text-[10px] text-gray-500 truncate">
+                <p className="text-[10px] text-[#828282] dark:text-[#87a0bf] truncate">
                   {user?.email || 'AppFlowy Cloud'}
                 </p>
               </div>
             </div>
-            <ChevronDown className="w-4 h-4 text-gray-400 shrink-0" />
+            <ChevronDown className="w-4 h-4 text-[#828282] shrink-0" />
           </div>
 
           {/* Workspace Dropdown */}
           {isWorkspaceDropdownOpen && (
-            <div className="absolute top-full left-3 right-3 mt-1 bg-white dark:bg-gray-800 rounded-xl shadow-xl border border-gray-200 dark:border-gray-700 py-1.5 z-40">
-              <div className="px-3 py-1.5 text-[10px] font-semibold text-gray-400 uppercase tracking-wider">
+            <div className="absolute top-full left-3 right-3 mt-1 bg-white dark:bg-[#1a202c] rounded-xl shadow-xl border border-[#1F232918] dark:border-[#384967] py-1.5 z-40">
+              <div className="px-3 py-1.5 text-[10px] font-semibold text-[#828282] uppercase tracking-wider">
                 Mis Espacios de Trabajo
               </div>
               <div className="max-h-48 overflow-y-auto space-y-0.5 px-1">
@@ -141,24 +141,24 @@ export function Sidebar() {
                     className={clsx(
                       'px-2.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer flex items-center justify-between transition-colors',
                       ws.workspaceId === currentWorkspaceId
-                        ? 'bg-brand-50 text-brand-700 dark:bg-brand-900/30 dark:text-brand-300'
-                        : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700',
+                        ? 'bg-[#e0f8ff] text-[#0092d6] dark:bg-[#3c4557] dark:text-[#52d1f4]'
+                        : 'text-[#333333] dark:text-[#e2e9f2] hover:bg-[#1F23290D] dark:hover:bg-[#2b394c]',
                     )}
                   >
                     <span className="truncate">{ws.workspaceName}</span>
                     {ws.workspaceId === currentWorkspaceId && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-brand-600" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#00bcf0]" />
                     )}
                   </div>
                 ))}
               </div>
-              <div className="border-t border-gray-100 dark:border-gray-700 mt-1 pt-1 px-1">
+              <div className="border-t border-[#1F232914] dark:border-[#384967] mt-1 pt-1 px-1">
                 <button
                   onClick={() => {
                     setWorkspaceDropdownOpen(false);
                     setNewWorkspaceModalOpen(true);
                   }}
-                  className="w-full flex items-center gap-2 px-2.5 py-1.5 text-xs text-brand-600 dark:text-brand-400 hover:bg-brand-50 dark:hover:bg-brand-900/20 rounded-lg transition-colors font-medium"
+                  className="w-full flex items-center gap-2 px-2.5 py-1.5 text-xs text-[#0092d6] dark:text-[#52d1f4] hover:bg-[#e0f8ff]/50 dark:hover:bg-[#2b394c] rounded-lg transition-colors font-medium"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Crear nuevo espacio</span>
@@ -169,25 +169,25 @@ export function Sidebar() {
         </div>
 
         {/* Action Tools Section */}
-        <div className="p-2 space-y-0.5 border-b border-gray-200/40 dark:border-gray-800">
+        <div className="p-2 space-y-0.5 border-b border-[#1F232914] dark:border-[#384967]">
           <button
             onClick={() => setSearchModalOpen(true)}
-            className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-200/50 dark:hover:bg-gray-800 transition-colors"
+            className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#59647a] dark:text-[#87a0bf] hover:bg-[#1F23290D] dark:hover:bg-[#2b394c] transition-colors"
           >
             <div className="flex items-center gap-2">
-              <Search className="w-3.5 h-3.5 text-gray-400" />
+              <Search className="w-3.5 h-3.5 text-[#828282]" />
               <span>Buscar documentos</span>
             </div>
-            <kbd className="text-[10px] bg-gray-200/70 dark:bg-gray-700 text-gray-500 dark:text-gray-400 px-1.5 py-0.5 rounded font-mono">
+            <kbd className="text-[10px] bg-[#1F23290D] dark:bg-[#384967] text-[#828282] dark:text-[#87a0bf] px-1.5 py-0.5 rounded font-mono">
               ⌘K
             </kbd>
           </button>
 
           <button
             onClick={toggleAiChat}
-            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium text-brand-600 dark:text-brand-400 hover:bg-brand-50/70 dark:hover:bg-brand-900/20 transition-colors"
+            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#0092d6] dark:text-[#52d1f4] hover:bg-[#e0f8ff]/60 dark:hover:bg-[#2b394c] transition-colors"
           >
-            <Sparkles className="w-3.5 h-3.5" />
+            <Sparkles className="w-3.5 h-3.5 text-[#00bcf0]" />
             <span>Asistente con IA</span>
           </button>
 
@@ -275,14 +275,14 @@ export function Sidebar() {
         </div>
 
         {/* User Profile & Logout Bottom Bar */}
-        <div className="p-3 border-t border-gray-200/60 dark:border-gray-800 flex items-center justify-between bg-gray-50/50 dark:bg-gray-900/50">
+        <div className="p-3 border-t border-[#1F232914] dark:border-[#384967] flex items-center justify-between bg-[#F7F8FC] dark:bg-[#232b38]">
           <div className="flex items-center gap-2 overflow-hidden">
             <Avatar name={user?.name || user?.email || 'U'} size="sm" />
             <div className="overflow-hidden">
-              <p className="text-xs font-semibold text-gray-800 dark:text-gray-200 truncate">
+              <p className="text-xs font-semibold text-[#333333] dark:text-[#e2e9f2] truncate">
                 {user?.name || 'Usuario'}
               </p>
-              <p className="text-[10px] text-gray-400 truncate">{user?.email}</p>
+              <p className="text-[10px] text-[#828282] dark:text-[#87a0bf] truncate">{user?.email}</p>
             </div>
           </div>
 
@@ -290,14 +290,14 @@ export function Sidebar() {
             <button
               onClick={toggleSidebar}
               title="Ocultar barra lateral"
-              className="p-1.5 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-800 text-gray-400 hover:text-gray-600 transition-colors"
+              className="p-1.5 rounded-lg hover:bg-[#1F23290D] dark:hover:bg-[#2b394c] text-[#828282] hover:text-[#333333] dark:hover:text-[#e2e9f2] transition-colors"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
             <button
               onClick={signOut}
               title="Cerrar sesión"
-              className="p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 text-gray-400 hover:text-red-600 transition-colors"
+              className="p-1.5 rounded-lg hover:bg-[#fb006d]/10 text-[#828282] hover:text-[#fb006d] transition-colors"
             >
               <LogOut className="w-4 h-4" />
             </button>

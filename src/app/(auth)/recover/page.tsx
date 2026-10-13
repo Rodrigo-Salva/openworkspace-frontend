@@ -28,8 +28,8 @@ export default function RecoverPage() {
   };
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center p-4 bg-gradient-to-br from-gray-50 via-gray-100 to-brand-50/30 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950">
-      <div className="w-full max-w-md bg-white dark:bg-gray-900 rounded-3xl shadow-xl border border-gray-200/80 dark:border-gray-800 p-8">
+    <div className="min-h-screen w-full flex items-center justify-center p-4 bg-[#F7F8FC] dark:bg-[#1a202c]">
+      <div className="w-full max-w-[380px] bg-white dark:bg-[#232b38] rounded-2xl shadow-lg border border-[#1F232918] dark:border-[#384967] p-8">
         <Link
           href="/login"
           className="inline-flex items-center text-xs text-gray-500 hover:text-gray-900 dark:hover:text-gray-100 mb-6 font-medium gap-1"

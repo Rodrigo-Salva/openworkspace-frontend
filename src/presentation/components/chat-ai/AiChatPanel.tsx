@@ -82,24 +82,24 @@ export function AiChatPanel() {
   };
 
   return (
-    <aside className="w-80 h-screen bg-white dark:bg-gray-900 border-l border-gray-200 dark:border-gray-800 flex flex-col z-20 shadow-xl shrink-0 animate-in slide-in-from-right duration-200">
+    <aside className="w-80 h-screen bg-white dark:bg-[#1a202c] border-l border-[#1F232918] dark:border-[#384967] flex flex-col z-20 shadow-xl shrink-0 animate-in slide-in-from-right duration-200">
       {/* Header */}
-      <div className="p-3.5 border-b border-gray-200 dark:border-gray-800 flex items-center justify-between bg-brand-50/40 dark:bg-brand-950/20">
+      <div className="p-3.5 border-b border-[#1F232914] dark:border-[#384967] flex items-center justify-between bg-[#F7F8FC] dark:bg-[#232b38]">
         <div className="flex items-center gap-2">
-          <div className="p-1.5 bg-brand-600 text-white rounded-lg shadow-sm">
+          <div className="p-1.5 bg-[#00bcf0] text-white rounded-lg shadow-sm">
             <Sparkles className="w-4 h-4" />
           </div>
           <div>
-            <h3 className="text-xs font-bold text-gray-900 dark:text-gray-100">
+            <h3 className="text-xs font-bold text-[#333333] dark:text-[#e2e9f2]">
               Asistente con IA
             </h3>
-            <p className="text-[10px] text-gray-500">AppFlowy Smart Chat</p>
+            <p className="text-[10px] text-[#828282] dark:text-[#87a0bf]">AppFlowy Smart Chat</p>
           </div>
         </div>
 
         <button
           onClick={toggleAiChat}
-          className="p-1 rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+          className="p-1 rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-[#1F23290D] dark:hover:bg-[#2b394c] transition-colors"
         >
           <X className="w-4 h-4" />
         </button>
@@ -118,7 +118,7 @@ export function AiChatPanel() {
                 className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-xs font-bold ${
                   isUser
                     ? 'bg-gray-800 text-white dark:bg-gray-700'
-                    : 'bg-brand-600 text-white'
+                    : 'bg-[#00bcf0] text-white'
                 }`}
               >
                 {isUser ? <UserIcon className="w-3.5 h-3.5" /> : <Bot className="w-3.5 h-3.5" />}
@@ -127,8 +127,8 @@ export function AiChatPanel() {
               <div
                 className={`text-xs p-3 rounded-xl max-w-[82%] leading-relaxed ${
                   isUser
-                    ? 'bg-brand-600 text-white rounded-tr-none'
-                    : 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 rounded-tl-none border border-gray-200/60 dark:border-gray-700'
+                    ? 'bg-[#00bcf0] text-white rounded-tr-none shadow-xs'
+                    : 'bg-[#F7F8FC] dark:bg-[#232b38] text-[#333333] dark:text-[#e2e9f2] rounded-tl-none border border-[#1F232914] dark:border-[#384967]'
                 }`}
               >
                 {m.content}

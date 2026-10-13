@@ -46,21 +46,21 @@ export default function DashboardLayout({
 
   if (isLoading || !isAuthenticated) {
     return (
-      <div className="h-screen w-full flex items-center justify-center bg-gray-50 dark:bg-gray-900">
-        <Spinner className="w-8 h-8 text-brand-600" />
+      <div className="h-screen w-full flex items-center justify-center bg-[#F7F8FC] dark:bg-[#1a202c]">
+        <Spinner className="w-8 h-8 text-[#00bcf0]" />
       </div>
     );
   }
 
   return (
-    <div className="flex h-screen w-full bg-white dark:bg-gray-950 overflow-hidden">
+    <div className="flex h-screen w-full bg-[var(--bg-body,#ffffff)] dark:bg-[#1a202c] overflow-hidden">
       {/* Sidebar */}
       <Sidebar />
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col h-screen min-w-0 overflow-hidden">
         <Header />
-        <main className="flex-1 overflow-y-auto bg-white dark:bg-gray-950">
+        <main className="flex-1 overflow-y-auto bg-[var(--bg-body,#ffffff)] dark:bg-[#1a202c]">
           {children}
         </main>
       </div>

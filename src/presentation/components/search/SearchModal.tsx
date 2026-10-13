@@ -75,16 +75,16 @@ export function SearchModal() {
       />
 
       {/* Search Dialog */}
-      <div className="relative w-full max-w-xl bg-white dark:bg-gray-900 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-800 overflow-hidden z-10">
+      <div className="relative w-full max-w-xl bg-white dark:bg-[#232b38] rounded-2xl shadow-2xl border border-[#1F232918] dark:border-[#384967] overflow-hidden z-10">
         {/* Search Input Bar */}
-        <div className="flex items-center px-4 border-b border-gray-200 dark:border-gray-800">
+        <div className="flex items-center px-4 border-b border-[#1F232914] dark:border-[#384967]">
           <Search className="w-5 h-5 text-gray-400 shrink-0 mr-3" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Buscar páginas, notas o fragmentos..."
-            className="w-full py-4 text-sm bg-transparent border-none outline-none text-gray-900 dark:text-gray-100 placeholder:text-gray-400"
+            className="w-full py-4 text-sm bg-transparent border-none outline-none text-[#333333] dark:text-[#e2e9f2] placeholder:text-[#828282]"
             autoFocus
           />
           <button
@@ -120,17 +120,17 @@ export function SearchModal() {
               <div
                 key={item.view_id}
                 onClick={() => handleSelectResult(item.view_id)}
-                className="flex items-center justify-between p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer transition-colors group"
+                className="flex items-center justify-between p-3 rounded-xl hover:bg-[#1F23290D] dark:hover:bg-[#2b394c] cursor-pointer transition-colors group"
               >
                 <div className="flex items-center gap-3 overflow-hidden">
-                  <div className="p-2 rounded-lg bg-brand-50 text-brand-600 dark:bg-brand-950/40 dark:text-brand-400 shrink-0">
+                  <div className="p-2 rounded-lg bg-[#e0f8ff] text-[#0092d6] dark:bg-[#005174]/40 dark:text-[#52d1f4] shrink-0">
                     <FileText className="w-4 h-4" />
                   </div>
                   <div className="overflow-hidden">
-                    <h4 className="text-xs font-semibold text-gray-900 dark:text-gray-100 truncate">
+                    <h4 className="text-xs font-semibold text-[#333333] dark:text-[#e2e9f2] truncate">
                       {item.name}
                     </h4>
-                    <p className="text-[11px] text-gray-500 truncate mt-0.5">
+                    <p className="text-[11px] text-[#828282] dark:text-[#87a0bf] truncate mt-0.5">
                       {item.snippet}
                     </p>
                   </div>
@@ -142,9 +142,9 @@ export function SearchModal() {
         </div>
 
         {/* Footer shortcuts */}
-        <div className="px-4 py-2.5 bg-gray-50 dark:bg-gray-800/50 border-t border-gray-100 dark:border-gray-800 text-[11px] text-gray-400 flex items-center justify-between">
+        <div className="px-4 py-2.5 bg-[#F7F8FC] dark:bg-[#1a202c] border-t border-[#1F232914] dark:border-[#384967] text-[11px] text-[#828282] dark:text-[#87a0bf] flex items-center justify-between">
           <span>Navega con el cursor o pulsa Esc para salir</span>
-          <span className="font-mono text-[10px] bg-gray-200 dark:bg-gray-700 px-1.5 py-0.5 rounded">
+          <span className="font-mono text-[10px] bg-[#1F23290D] dark:bg-[#384967] px-1.5 py-0.5 rounded">
             ESC
           </span>
         </div>

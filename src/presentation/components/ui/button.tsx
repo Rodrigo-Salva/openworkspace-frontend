@@ -24,14 +24,14 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       'inline-flex items-center justify-center font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:opacity-50 disabled:pointer-events-none select-none';
 
     const variants = {
-      primary: 'bg-brand-600 text-white hover:bg-brand-700 focus:ring-brand-500 shadow-sm',
+      primary: 'bg-[#00bcf0] text-white hover:bg-[#009fd1] active:bg-[#0079a5] focus:ring-[#00bcf0] shadow-sm',
       secondary:
-        'bg-gray-100 text-gray-900 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-100 dark:hover:bg-gray-700',
+        'bg-[#F7F8FC] text-[#333333] hover:bg-[#ebf0f7] dark:bg-[#232b38] dark:text-[#e2e9f2] dark:hover:bg-[#2b394c] border border-[var(--line-border,#e0e0e0)]',
       ghost:
-        'text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800 focus:ring-gray-300',
-      danger: 'bg-red-600 text-white hover:bg-red-700 focus:ring-red-500 shadow-sm',
+        'text-[#333333] hover:bg-[#1F23290F] dark:text-[#e2e9f2] dark:hover:bg-[#2b394c] focus:ring-[#00bcf0]',
+      danger: 'bg-[#fb006d] text-white hover:bg-[#ff4f8a] focus:ring-[#fb006d] shadow-sm',
       outline:
-        'border border-gray-300 text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800',
+        'border border-[var(--line-border,#bdbdbd)] text-[#333333] hover:bg-[#F7F8FC] dark:border-[#59647a] dark:text-[#e2e9f2] dark:hover:bg-[#2b394c]',
     };
 
     const sizes = {

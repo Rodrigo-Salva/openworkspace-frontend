@@ -101,33 +101,33 @@ export function GridTable({ view, workspaceId }: GridTableProps) {
       </div>
 
       {/* Grid Container */}
-      <div className="flex-1 overflow-auto rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-sm">
+      <div className="flex-1 overflow-auto rounded-xl border border-[#1F232918] dark:border-[#384967] bg-white dark:bg-[#1a202c] shadow-sm">
         <table className="w-full text-left text-xs border-collapse">
           <thead>
-            <tr className="bg-gray-50 dark:bg-gray-800/80 border-b border-gray-200 dark:border-gray-800 text-gray-500 font-semibold select-none">
+            <tr className="bg-[#F7F8FC] dark:bg-[#232b38] border-b border-[#1F232918] dark:border-[#384967] text-[#828282] font-semibold select-none">
               <th className="py-2.5 px-4 w-12 text-center text-gray-400">#</th>
-              <th className="py-2.5 px-4 font-semibold text-gray-700 dark:text-gray-300">
+              <th className="py-2.5 px-4 font-semibold text-[#333333] dark:text-[#e2e9f2]">
                 Nombre de la tarea
               </th>
-              <th className="py-2.5 px-4 font-semibold text-gray-700 dark:text-gray-300 w-36">
+              <th className="py-2.5 px-4 font-semibold text-[#333333] dark:text-[#e2e9f2] w-36">
                 Estado
               </th>
-              <th className="py-2.5 px-4 font-semibold text-gray-700 dark:text-gray-300 w-32">
+              <th className="py-2.5 px-4 font-semibold text-[#333333] dark:text-[#e2e9f2] w-32">
                 Responsable
               </th>
-              <th className="py-2.5 px-4 font-semibold text-gray-700 dark:text-gray-300 w-28">
+              <th className="py-2.5 px-4 font-semibold text-[#333333] dark:text-[#e2e9f2] w-28">
                 Etiqueta
               </th>
-              <th className="py-2.5 px-4 font-semibold text-gray-700 dark:text-gray-300 w-32">
+              <th className="py-2.5 px-4 font-semibold text-[#333333] dark:text-[#e2e9f2] w-32">
                 Fecha
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
+          <tbody className="divide-y divide-[#1F232910] dark:divide-[#384967]">
             {rows.map((row, idx) => (
               <tr
                 key={row.id}
-                className="hover:bg-gray-50/70 dark:hover:bg-gray-800/50 transition-colors group"
+                className="hover:bg-[#1F232906] dark:hover:bg-[#2b394c]/50 transition-colors group"
               >
                 <td className="py-2 px-4 text-center text-gray-400 text-[11px] font-mono">
                   {idx + 1}
@@ -137,7 +137,7 @@ export function GridTable({ view, workspaceId }: GridTableProps) {
                     type="text"
                     value={row.name}
                     onChange={(e) => handleUpdateCell(row.id, 'name', e.target.value)}
-                    className="w-full bg-transparent border-none outline-none text-gray-900 dark:text-gray-100 font-medium focus:ring-1 focus:ring-brand-500 rounded px-1"
+                    className="w-full bg-transparent border-none outline-none text-[#333333] dark:text-[#e2e9f2] font-medium focus:ring-1 focus:ring-[#00bcf0] rounded px-1"
                   />
                 </td>
                 <td className="py-2 px-4">
@@ -158,7 +158,7 @@ export function GridTable({ view, workspaceId }: GridTableProps) {
                         row.status === 'Completado'
                           ? '#059669'
                           : row.status === 'En progreso'
-                          ? '#2563eb'
+                          ? '#0092d6'
                           : row.status === 'En revisión'
                           ? '#d97706'
                           : '#6b7280',
@@ -175,11 +175,11 @@ export function GridTable({ view, workspaceId }: GridTableProps) {
                     type="text"
                     value={row.assignee}
                     onChange={(e) => handleUpdateCell(row.id, 'assignee', e.target.value)}
-                    className="w-full bg-transparent border-none outline-none text-gray-700 dark:text-gray-300 focus:ring-1 focus:ring-brand-500 rounded px-1"
+                    className="w-full bg-transparent border-none outline-none text-[#333333] dark:text-[#e2e9f2] focus:ring-1 focus:ring-[#00bcf0] rounded px-1"
                   />
                 </td>
                 <td className="py-2 px-4">
-                  <span className="bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300 px-2 py-0.5 rounded font-mono text-[11px]">
+                  <span className="bg-[#e0f8ff] text-[#0092d6] dark:bg-[#005174]/40 dark:text-[#52d1f4] px-2 py-0.5 rounded font-mono text-[11px]">
                     {row.tag}
                   </span>
                 </td>

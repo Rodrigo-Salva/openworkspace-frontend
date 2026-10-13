@@ -52,13 +52,13 @@ export function KanbanBoard({ view, workspaceId }: KanbanBoardProps) {
     {
       id: 'todo',
       name: 'Por hacer',
-      color: 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300',
+      color: 'bg-gray-100 text-[#333333] dark:bg-[#2b394c] dark:text-[#e2e9f2]',
       icon: AlertCircle,
     },
     {
       id: 'in_progress',
       name: 'En progreso',
-      color: 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300',
+      color: 'bg-[#e0f8ff] text-[#0092d6] dark:bg-[#005174]/40 dark:text-[#52d1f4]',
       icon: Clock,
     },
     {
@@ -111,7 +111,7 @@ export function KanbanBoard({ view, workspaceId }: KanbanBoardProps) {
           return (
             <div
               key={col.id}
-              className="w-72 bg-gray-50/70 dark:bg-gray-900/60 rounded-xl border border-gray-200/60 dark:border-gray-800 p-3 flex flex-col max-h-full shrink-0"
+              className="w-72 bg-[#F7F8FC] dark:bg-[#232b38] rounded-xl border border-[#1F232914] dark:border-[#384967] p-3 flex flex-col max-h-full shrink-0"
             >
               {/* Column Header */}
               <div className="flex items-center justify-between mb-3 px-1">
@@ -132,7 +132,7 @@ export function KanbanBoard({ view, workspaceId }: KanbanBoardProps) {
                       activeColumnForNewCard === col.id ? null : col.id,
                     )
                   }
-                  className="p-1 rounded hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-400 hover:text-gray-700"
+                  className="p-1 rounded hover:bg-[#1F23290D] dark:hover:bg-[#2b394c] text-gray-400 hover:text-gray-700"
                 >
                   <Plus className="w-4 h-4" />
                 </button>
@@ -140,7 +140,7 @@ export function KanbanBoard({ view, workspaceId }: KanbanBoardProps) {
 
               {/* Add Card Form */}
               {activeColumnForNewCard === col.id && (
-                <div className="mb-3 bg-white dark:bg-gray-800 p-2.5 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm space-y-2">
+                <div className="mb-3 bg-white dark:bg-[#1a202c] p-2.5 rounded-lg border border-[#1F232918] dark:border-[#384967] shadow-sm space-y-2">
                   <input
                     type="text"
                     value={newCardTitle}
@@ -161,7 +161,7 @@ export function KanbanBoard({ view, workspaceId }: KanbanBoardProps) {
                     </button>
                     <button
                       onClick={() => handleAddCard(col.id as any)}
-                      className="px-2.5 py-1 text-[11px] bg-brand-600 text-white rounded font-medium hover:bg-brand-700"
+                      className="px-2.5 py-1 text-[11px] bg-[#00bcf0] text-white rounded font-medium hover:bg-[#009fd1]"
                     >
                       Añadir
                     </button>
@@ -174,7 +174,7 @@ export function KanbanBoard({ view, workspaceId }: KanbanBoardProps) {
                 {colCards.map((card) => (
                   <div
                     key={card.id}
-                    className="bg-white dark:bg-gray-800/90 p-3 rounded-lg border border-gray-200/70 dark:border-gray-700 shadow-sm hover:shadow transition-shadow group select-none"
+                    className="bg-white dark:bg-[#1a202c] p-3 rounded-lg border border-[#1F232914] dark:border-[#384967] shadow-xs hover:shadow-sm transition-shadow group select-none"
                   >
                     <h4 className="text-xs font-medium text-gray-900 dark:text-gray-100 leading-snug">
                       {card.title}

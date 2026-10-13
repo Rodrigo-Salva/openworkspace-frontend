@@ -291,7 +291,7 @@ export function DocumentEditor({ view, workspaceId }: DocumentEditorProps) {
                   type="checkbox"
                   checked={block.checked}
                   onChange={() => handleToggleTodo(block.id)}
-                  className="mt-1 h-4 w-4 rounded border-gray-300 text-brand-600 focus:ring-brand-500 cursor-pointer"
+                  className="mt-1 h-4 w-4 rounded border-gray-300 text-[#00bcf0] accent-[#00bcf0] focus:ring-[#00bcf0] cursor-pointer"
                 />
                 <input
                   type="text"
@@ -312,7 +312,7 @@ export function DocumentEditor({ view, workspaceId }: DocumentEditorProps) {
             return (
               <div
                 key={block.id}
-                className="border-l-4 border-brand-500 pl-4 py-1.5 my-2 bg-brand-50/40 dark:bg-brand-950/20 rounded-r-lg"
+                className="border-l-4 border-[#00bcf0] pl-4 py-1.5 my-2 bg-[#e0f8ff]/30 dark:bg-[#005174]/20 rounded-r-lg"
               >
                 <textarea
                   value={block.content}
@@ -329,14 +329,14 @@ export function DocumentEditor({ view, workspaceId }: DocumentEditorProps) {
             return (
               <div
                 key={block.id}
-                className="bg-gray-900 text-gray-100 p-4 rounded-xl font-mono text-xs my-3 shadow-inner"
+                className="bg-[#1a202c] dark:bg-[#0f111c] text-gray-100 p-4 rounded-xl font-mono text-xs my-3 border border-[#384967]"
               >
                 <textarea
                   value={block.content}
                   onChange={(e) => handleBlockChange(block.id, e.target.value)}
                   placeholder="// Escribe código aquí..."
                   rows={3}
-                  className="w-full bg-transparent border-none outline-none resize-none text-emerald-400"
+                  className="w-full bg-transparent border-none outline-none resize-none text-[#52d1f4]"
                 />
               </div>
             );
@@ -360,7 +360,7 @@ export function DocumentEditor({ view, workspaceId }: DocumentEditorProps) {
       <div className="pt-6">
         <button
           onClick={() => handleAddBlock(blocks[blocks.length - 1]?.id || '1', 'p')}
-          className="text-xs text-gray-400 hover:text-brand-600 transition-colors flex items-center gap-1.5 py-2"
+          className="text-xs text-gray-400 hover:text-[#0092d6] transition-colors flex items-center gap-1.5 py-2"
         >
           <span>+ Añadir nuevo bloque de texto</span>
         </button>

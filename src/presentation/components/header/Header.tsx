@@ -96,11 +96,34 @@ export function Header() {
           onClick={toggleAiChat}
           size="sm"
           variant="outline"
-          className="text-xs text-brand-600 border-brand-200 dark:border-brand-800 hover:bg-brand-50 gap-1.5"
+          className="text-xs text-[#0092d6] border-[#00bcf0]/30 hover:bg-[#e0f8ff]/50 gap-1.5"
         >
-          <Sparkles className="w-3.5 h-3.5 text-brand-500" />
+          <Sparkles className="w-3.5 h-3.5 text-[#00bcf0]" />
           <span className="hidden sm:inline">Chat IA</span>
         </Button>
+
+        {/* Theme Toggle */}
+        <button
+          onClick={() => {
+            const isDark = document.documentElement.classList.toggle('dark');
+            if (isDark) {
+              document.documentElement.setAttribute('data-dark-mode', 'true');
+              localStorage.setItem('theme', 'dark');
+            } else {
+              document.documentElement.removeAttribute('data-dark-mode');
+              localStorage.setItem('theme', 'light');
+            }
+          }}
+          className="p-1.5 rounded-lg text-[#828282] hover:text-[#333333] dark:hover:text-[#e2e9f2] hover:bg-[#1F23290D] dark:hover:bg-[#2b394c] transition-colors"
+          title="Cambiar tema claro/oscuro"
+        >
+          <svg className="w-4 h-4 dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+          <svg className="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v1m0 16v1m9-9h-1M4 9H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+        </button>
       </div>
     </header>
   );
