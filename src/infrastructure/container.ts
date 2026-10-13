@@ -14,6 +14,9 @@ import { HttpSearchRepository } from './repositories/http-search.repository';
 import { HttpViewRepository } from './repositories/http-view.repository';
 import { HttpWorkspaceRepository } from './repositories/http-workspace.repository';
 
+import { AdminUseCases } from '@/application/use-cases/admin.use-cases';
+import { HttpAdminRepository } from './repositories/http-admin.repository';
+
 // Repositories
 const authRepo = new HttpAuthRepository();
 const workspaceRepo = new HttpWorkspaceRepository();
@@ -22,6 +25,7 @@ const collabRepo = new HttpCollabRepository();
 const chatRepo = new HttpChatRepository();
 const searchRepo = new HttpSearchRepository();
 const quickNoteRepo = new HttpQuickNoteRepository();
+const adminRepo = new HttpAdminRepository();
 
 // Use Cases Container
 export const container = {
@@ -32,4 +36,5 @@ export const container = {
   chat: new ChatUseCases(chatRepo),
   search: new SearchUseCases(searchRepo),
   quickNote: new QuickNoteUseCases(quickNoteRepo),
+  admin: new AdminUseCases(adminRepo),
 };

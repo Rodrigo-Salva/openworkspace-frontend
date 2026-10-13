@@ -17,6 +17,7 @@ import {
   Layers,
   ChevronLeft,
   Menu,
+  Shield,
 } from 'lucide-react';
 import clsx from 'clsx';
 import { useAuthStore } from '@/presentation/stores/auth.store';
@@ -263,14 +264,21 @@ export function Sidebar() {
           </div>
         </div>
 
-        {/* Trash & Templates Links */}
-        <div className="p-2 border-t border-gray-200/50 dark:border-gray-800 space-y-0.5">
+        {/* Trash & Admin Links */}
+        <div className="p-2 border-t border-[#1F232914] dark:border-[#384967] space-y-0.5">
           <button
             onClick={() => router.push(`/app/${currentWorkspaceId}/trash`)}
-            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-200/50 dark:hover:bg-gray-800 transition-colors"
+            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#59647a] dark:text-[#87a0bf] hover:bg-[#1F23290D] dark:hover:bg-[#2b394c] transition-colors"
           >
-            <Trash2 className="w-3.5 h-3.5 text-gray-400" />
+            <Trash2 className="w-3.5 h-3.5 text-[#828282]" />
             <span>Papelera</span>
+          </button>
+          <button
+            onClick={() => router.push('/admin')}
+            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#0092d6] dark:text-[#52d1f4] hover:bg-[#e0f8ff]/50 dark:hover:bg-[#2b394c] transition-colors"
+          >
+            <Shield className="w-3.5 h-3.5 text-[#00bcf0]" />
+            <span>Consola Admin</span>
           </button>
         </div>
 
