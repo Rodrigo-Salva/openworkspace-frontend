@@ -18,7 +18,7 @@ export function AiChatPanel() {
       messageId: 'welcome',
       chatId: 'default',
       content:
-        '¡Hola! Soy tu asistente de IA en AppFlowy. Puedo responder preguntas sobre tus documentos, resumir notas o ayudarte a redactar contenido.',
+        '¡Hola! Soy tu asistente de IA en OpenWorkspace. Puedo responder preguntas sobre tus documentos, resumir notas o ayudarte a redactar contenido.',
       author: { role: 'assistant' },
     },
   ]);
@@ -93,7 +93,7 @@ export function AiChatPanel() {
             <h3 className="text-xs font-bold text-[#333333] dark:text-[#e2e9f2]">
               Asistente con IA
             </h3>
-            <p className="text-[10px] text-[#828282] dark:text-[#87a0bf]">AppFlowy Smart Chat</p>
+            <p className="text-[10px] text-[#828282] dark:text-[#87a0bf]">OpenWorkspace Smart Chat</p>
           </div>
         </div>
 

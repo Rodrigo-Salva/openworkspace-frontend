@@ -17,10 +17,10 @@ export default function PublicSharedDocumentPage() {
         <div className="flex items-center gap-3">
           <Link href="/login" className="flex items-center gap-2">
             <div className="w-7 h-7 rounded-lg bg-[#00bcf0] flex items-center justify-center p-1.5 shadow-sm">
-              <img src="/appflowy.svg" alt="AppFlowy" className="w-full h-full object-contain" />
+              <img src="/openworkspace.svg" alt="OpenWorkspace" className="w-full h-full object-contain" />
             </div>
             <span className="text-xs font-bold text-[#333333] dark:text-[#e2e9f2]">
-              AppFlowy
+              OpenWorkspace
             </span>
           </Link>
           <span className="text-xs text-[#828282] dark:text-[#87a0bf]">/</span>
@@ -61,12 +61,12 @@ export default function PublicSharedDocumentPage() {
 
           <div className="border-t border-[#1F232914] dark:border-[#384967] pt-6 space-y-4 leading-relaxed text-sm text-[#333333] dark:text-[#e2e9f2]">
             <p>
-              Este documento fue publicado y compartido públicamente desde <strong>AppFlowy Cloud</strong>.
+              Este documento fue publicado y compartido públicamente desde <strong>OpenWorkspace</strong>.
             </p>
             <div className="p-4 bg-[#F7F8FC] dark:bg-[#232b38] rounded-xl border border-[#1F232914] dark:border-[#384967] space-y-2 text-xs">
               <h4 className="font-bold text-[#0092d6] dark:text-[#52d1f4]">Colaboración en tiempo real y privacidad total</h4>
               <p className="text-[#828282] dark:text-[#87a0bf]">
-                AppFlowy te permite crear notas, wikis, bases de datos y colaborar con tu equipo manteniendo el control de tus datos sobre PostgreSQL, MinIO y sincronización CRDT.
+                OpenWorkspace te permite crear notas, wikis, bases de datos y colaborar con tu equipo manteniendo el control de tus datos sobre PostgreSQL, MinIO y sincronización CRDT.
               </p>
             </div>
           </div>
@@ -75,7 +75,7 @@ export default function PublicSharedDocumentPage() {
 
       {/* Footer */}
       <footer className="py-6 border-t border-[#1F232914] dark:border-[#384967] text-center text-xs text-[#828282] dark:text-[#87a0bf]">
-        Desarrollado con <span className="text-[#00bcf0] font-semibold">AppFlowy</span> · Alternativa Open Source a Notion
+        Desarrollado con <span className="text-[#00bcf0] font-semibold">OpenWorkspace</span> · Alternativa Open Source a Notion
       </footer>
     </div>
   );

@@ -31,7 +31,7 @@ export function GridTable({ view, workspaceId }: GridTableProps) {
     },
     {
       id: 'r2',
-      name: 'Clonar backend de AppFlowy Cloud en NestJS',
+      name: 'Desarrollar backend de OpenWorkspace Cloud en NestJS',
       status: 'Completado',
       assignee: 'Rodrigo',
       tag: 'Backend',

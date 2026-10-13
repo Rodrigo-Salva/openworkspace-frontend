@@ -52,11 +52,11 @@ export function AdminSidebar() {
       {/* Brand Header */}
       <div className="p-4 border-b border-[#1F232914] dark:border-[#384967] flex items-center gap-3">
         <div className="w-8 h-8 rounded-lg bg-[#00bcf0] flex items-center justify-center p-1.5 shadow-sm shrink-0">
-          <img src="/appflowy.svg" alt="AppFlowy" className="w-full h-full object-contain" />
+          <img src="/openworkspace.svg" alt="OpenWorkspace" className="w-full h-full object-contain" />
         </div>
         <div className="overflow-hidden">
           <h2 className="text-xs font-bold text-[#333333] dark:text-[#e2e9f2] truncate">
-            AppFlowy Admin
+            OpenWorkspace Admin
           </h2>
           <div className="flex items-center gap-1 mt-0.5">
             <Shield className="w-3 h-3 text-[#00bcf0]" />

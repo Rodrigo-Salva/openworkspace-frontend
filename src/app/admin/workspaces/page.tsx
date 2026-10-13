@@ -23,7 +23,7 @@ export default function AdminWorkspacesPage() {
     <>
       <AdminHeader
         title="Espacios de Trabajo Globales"
-        description="Listado de todos los workspaces creados en la base de datos de AppFlowy."
+        description="Listado de todos los workspaces creados en la base de datos de OpenWorkspace."
       />
 
       <main className="flex-1 overflow-y-auto p-6">

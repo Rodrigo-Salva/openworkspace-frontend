@@ -47,10 +47,10 @@ export default function LoginPage() {
         {/* Brand Logo & Header */}
         <div className="text-center mb-6">
           <div className="inline-flex w-12 h-12 rounded-xl bg-transparent items-center justify-center mb-2">
-            <img src="/appflowy.svg" alt="AppFlowy Logo" className="w-10 h-10 object-contain" />
+            <img src="/openworkspace.svg" alt="OpenWorkspace Logo" className="w-10 h-10 object-contain" />
           </div>
           <h1 className="text-xl font-bold text-[#333333] dark:text-[#e2e9f2] tracking-tight">
-            Welcome to AppFlowy
+            Welcome to OpenWorkspace
           </h1>
           <p className="text-xs text-[#828282] dark:text-[#87a0bf] mt-1">
             Tu espacio de trabajo colaborativo seguro y privado

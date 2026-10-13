@@ -3,13 +3,13 @@ import './globals.css';
 import { Toaster } from 'sonner';
 
 export const metadata: Metadata = {
-  title: 'AppFlowy - Tu espacio de trabajo colaborativo',
+  title: 'OpenWorkspace - Tu espacio de trabajo colaborativo',
   description:
-    'Alternativa open-source a Notion reconstruida en Next.js con Clean Architecture y backend en NestJS.',
+    'Alternativa open-source a Notion construida con Next.js, Clean Architecture y backend en NestJS.',
   icons: {
-    icon: '/appflowy.ico',
-    shortcut: '/appflowy.ico',
-    apple: '/appflowy.svg',
+    icon: '/openworkspace.ico',
+    shortcut: '/openworkspace.ico',
+    apple: '/openworkspace.svg',
   },
 };
 

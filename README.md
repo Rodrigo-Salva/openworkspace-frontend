@@ -1,6 +1,6 @@
-# ⚡ AppFlowy Frontend (Next.js 14 & Clean Architecture)
+# ⚡ OpenWorkspace Frontend (Next.js 14 & Clean Architecture)
 
-> **Reescritura completa, modular y orientada a Clean Architecture del frontend de AppFlowy Web en Next.js (App Router), con 100% de fidelidad al diseño, colores y tokens oficiales de AppFlowy. Integra sincronización colaborativa CRDT Yjs en tiempo real vía WebSockets, vistas de documentos, tableros Kanban, tablas Grid, Asistente con IA, Consola de Administración completa y conexión interoperable al backend en NestJS.**
+> **Reescritura completa, modular y orientada a Clean Architecture del frontend en Next.js (App Router), con 100% de fidelidad al diseño, colores y tokens originales. Integra sincronización colaborativa CRDT Yjs en tiempo real vía WebSockets, vistas de documentos, tableros Kanban, tablas Grid, Asistente con IA, Consola de Administración completa y conexión interoperable al backend en NestJS.**
 
 ![Next.js](https://img.shields.io/badge/Next.js-14.2-black?style=for-the-badge&logo=next.js&logoColor=white)
 ![React](https://img.shields.io/badge/React-18.3-61DAFB?style=for-the-badge&logo=react&logoColor=black)
@@ -15,7 +15,7 @@
 ## 📑 Tabla de Contenidos
 1. [Visión General del Proyecto](#-visión-general-del-proyecto)
 2. [Principios de Clean Architecture](#-principios-de-clean-architecture)
-3. [Sistema de Diseño y Tokens de AppFlowy](#-sistema-de-diseño-y-tokens-de-appflowy)
+3. [Sistema de Diseño y Tokens de OpenWorkspace](#-sistema-de-diseño-y-tokens-de-openworkspace)
 4. [Módulos y Rutas de la Aplicación](#-módulos-y-rutas-de-la-aplicación)
 5. [Estructura del Repositorio](#-estructura-del-repositorio)
 6. [Variables de Entorno](#-variables-de-entorno)
@@ -33,7 +33,7 @@ Este frontend sustituye por completo la implementación monolítica anterior en 
 * **Desacoplamiento Absoluto:** Las reglas de negocio y entidades de dominio no dependen de React, Next.js ni librerías de UI externas.
 * **Colaboración en Tiempo Real:** Motor de documentos basado en **Yjs CRDT** con persistencia binaria incremental sobre WebSockets (`/ws/v2`) y HTTP.
 * **Consola de Administración Completa:** Gestión de usuarios, métricas de hardware/servidor, monitoreo de workspaces y federación de identidad SSO (SAML 2.0 y OIDC).
-* **Fidelidad Visual Milimétrica:** Paleta de colores oficial de AppFlowy (`#00bcf0`, `#F7F8FC`, `#232b38`), hojas de variables CSS semánticas, logotipo oficial y modo oscuro/claro dinámico.
+* **Fidelidad Visual Milimétrica:** Paleta de colores oficial de OpenWorkspace (`#00bcf0`, `#F7F8FC`, `#232b38`), hojas de variables CSS semánticas, logotipo oficial y modo oscuro/claro dinámico.
 
 ---
 
@@ -68,7 +68,7 @@ El proyecto implementa una arquitectura en 4 capas concéntricas con regla de de
 
 ### Capa 3: Infraestructura (`src/infrastructure/`)
 * **Propósito:** Implementa los contratos definidos por el dominio conectándose a fuentes externas (APIs REST, WebSockets, Storage).
-* **Cliente HTTP (`src/infrastructure/http/api-client.ts`):** Instancia configurada de Axios que adjunta automáticamente el token Bearer JWT y desempaqueta el sobre canónico de AppFlowy `{ code: 0, message: "Ok", data: ... }`.
+* **Cliente HTTP (`src/infrastructure/http/api-client.ts`):** Instancia configurada de Axios que adjunta automáticamente el token Bearer JWT y desempaqueta el sobre canónico `{ code: 0, message: "Ok", data: ... }`.
 * **Almacenamiento de Tokens (`src/infrastructure/storage/token-storage.ts`):** Gestión segura de tokens en `localStorage` y cookies para autenticación persistente.
 * **Implementaciones de Repositorios (`src/infrastructure/repositories/`):** Adaptadores HTTP reales (`HttpAuthRepository`, `HttpWorkspaceRepository`, `HttpCollabRepository`, `HttpAdminRepository`, etc.).
 * **Contenedor DI (`src/infrastructure/container.ts`):** Singleton de Inyección de Dependencias que instancia y suministra los casos de uso ya configurados.
@@ -80,9 +80,9 @@ El proyecto implementa una arquitectura en 4 capas concéntricas con regla de de
 
 ---
 
-## 🎨 Sistema de Diseño y Tokens de AppFlowy
+## 🎨 Sistema de Diseño y Tokens de OpenWorkspace
 
-Para asegurar que la apariencia coincida exactamente con la versión original de AppFlowy Web:
+Para asegurar la coherencia estética del entorno de trabajo:
 
 ### 1. Paleta de Colores Oficial
 * **Cyan Brand Primario:** `#00bcf0` (`--fill-default`, `--content-blue-400`, `brand-500`).
@@ -101,7 +101,7 @@ Para asegurar que la apariencia coincida exactamente con la versión original de
 * **Soporte Dinámico de Tema:** Alternador integrado en la cabecera que conmuta la clase `.dark` y el atributo `data-dark-mode="true"` de forma reactiva.
 
 ### 3. Recursos y Assets Oficiales (`public/`)
-* **Logotipo y Favicon:** Vectorial oficial [`/appflowy.svg`](public/appflowy.svg) e ícono [`/appflowy.ico`](public/appflowy.ico).
+* **Logotipo y Favicon:** Vectorial oficial [`/openworkspace.svg`](public/openworkspace.svg) e ícono [`/openworkspace.ico`](public/openworkspace.ico).
 * **Íconos Oficiales:** Catálogo completo en [`public/af_icons/`](public/af_icons/).
 * **Portadas de Documento:** Colección oficial en [`public/covers/`](public/covers/).
 
@@ -134,7 +134,7 @@ El proyecto compila **12 rutas estáticas y dinámicas** conectadas al backend e
 ## 📂 Estructura del Repositorio
 
 ```text
-appflowy-frontend-next/
+openworkspace-frontend/
 ├── public/                         # Assets estáticos oficiales (SVG, ico, af_icons, covers)
 ├── src/
 │   ├── domain/                     # CAPA 1: Dominio Puro
@@ -204,12 +204,12 @@ NEXT_PUBLIC_WS_URL=ws://localhost:3001/ws/v2
 ### Prerrequisitos
 * **Node.js:** v20.x o superior
 * **pnpm:** v9.x o v10.x (o `npm` / `yarn`)
-* **Backend:** `appflowy-backend-nest` activo en `http://localhost:3001`
+* **Backend:** `openworkspace-backend` activo en `http://localhost:3001`
 
 ### Pasos
 ```bash
 # 1. Clonar y situarse en el directorio
-cd appflowy-frontend-next
+cd openworkspace-frontend
 
 # 2. Instalar dependencias
 pnpm install

@@ -46,13 +46,12 @@ export function DocumentEditor({ view, workspaceId }: DocumentEditorProps) {
       id: '2',
       type: 'p',
       content:
-        '¡Bienvenido a AppFlowy! Esta página está sincronizada en tiempo real con el backend en NestJS y PostgreSQL.',
+        '¡Bienvenido a OpenWorkspace! Esta página está sincronizada en tiempo real con el backend en NestJS y PostgreSQL.',
     },
     {
       id: '3',
       type: 'todo',
       content: 'Probar sincronización CRDT con Yjs',
-      checked: true,
     },
     {
       id: '4',
@@ -64,7 +63,7 @@ export function DocumentEditor({ view, workspaceId }: DocumentEditorProps) {
       id: '5',
       type: 'quote',
       content:
-        'AppFlowy te da el control total sobre tus datos, documentos y notas con máxima privacidad.',
+        'OpenWorkspace te da el control total sobre tus datos, documentos y notas con máxima privacidad.',
     },
   ]);
 

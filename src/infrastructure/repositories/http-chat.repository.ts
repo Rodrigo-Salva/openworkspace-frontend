@@ -40,7 +40,7 @@ export class HttpChatRepository implements IChatRepository {
     const answerData: any = await apiClient.post(
       `/api/chat/${workspaceId}/${chatId}/message/answer`,
       {
-        content: `Respondiendo a: "${question}". En AppFlowy Cloud puedes organizar tus notas, bases de datos y colaborar en tiempo real.`,
+        content: `Respondiendo a: "${question}". En OpenWorkspace puedes organizar tus notas, bases de datos y colaborar en tiempo real.`,
       },
     );
 

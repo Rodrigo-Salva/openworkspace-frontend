@@ -35,7 +35,7 @@ export default function AdminDashboardPage() {
     <>
       <AdminHeader
         title="Panel de Control del Servidor"
-        description="Métricas globales, gestión de usuarios, espacios y servicios de AppFlowy Cloud."
+        description="Métricas globales, gestión de usuarios, espacios y servicios de OpenWorkspace Cloud."
       />
 
       <main className="flex-1 overflow-y-auto p-6 space-y-6">

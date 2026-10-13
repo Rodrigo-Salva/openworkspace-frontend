@@ -50,7 +50,7 @@ export default function AcceptInvitationPage() {
             Invitación a Espacio de Trabajo
           </h1>
           <p className="text-xs text-[#828282] dark:text-[#87a0bf] mt-1.5 leading-relaxed">
-            Has sido invitado a colaborar en un espacio de trabajo en AppFlowy Cloud.
+            Has sido invitado a colaborar en un espacio de trabajo en OpenWorkspace.
           </p>
         </div>
 

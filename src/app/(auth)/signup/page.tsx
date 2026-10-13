@@ -42,10 +42,10 @@ export default function SignUpPage() {
       <div className="w-full max-w-[380px] bg-white dark:bg-[#232b38] rounded-2xl shadow-lg border border-[#1F232918] dark:border-[#384967] p-8">
         <div className="text-center mb-6">
           <div className="inline-flex w-12 h-12 rounded-xl bg-transparent items-center justify-center mb-2">
-            <img src="/appflowy.svg" alt="AppFlowy Logo" className="w-10 h-10 object-contain" />
+            <img src="/openworkspace.svg" alt="OpenWorkspace Logo" className="w-10 h-10 object-contain" />
           </div>
           <h1 className="text-xl font-bold text-[#333333] dark:text-[#e2e9f2] tracking-tight">
-            Crea tu cuenta en AppFlowy
+            Crea tu cuenta en OpenWorkspace
           </h1>
           <p className="text-xs text-[#828282] dark:text-[#87a0bf] mt-1">
             Empieza a construir tus proyectos con total privacidad

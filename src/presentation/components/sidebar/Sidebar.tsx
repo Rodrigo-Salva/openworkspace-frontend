@@ -114,14 +114,14 @@ export function Sidebar() {
           >
             <div className="flex items-center gap-2.5 overflow-hidden">
               <div className="w-7 h-7 rounded-lg bg-[#00bcf0] text-white flex items-center justify-center font-bold text-xs shadow-sm overflow-hidden shrink-0">
-                <img src="/appflowy.svg" alt="AppFlowy" className="w-5 h-5 object-contain" />
+                <img src="/openworkspace.svg" alt="OpenWorkspace" className="w-5 h-5 object-contain" />
               </div>
               <div className="overflow-hidden">
                 <h2 className="text-xs font-bold text-[#333333] dark:text-[#e2e9f2] truncate">
                   {activeWorkspace?.workspaceName || 'Mi Espacio'}
                 </h2>
                 <p className="text-[10px] text-[#828282] dark:text-[#87a0bf] truncate">
-                  {user?.email || 'AppFlowy Cloud'}
+                  {user?.email || 'OpenWorkspace Cloud'}
                 </p>
               </div>
             </div>
