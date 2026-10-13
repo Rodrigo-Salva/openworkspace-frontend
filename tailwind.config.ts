@@ -1,7 +1,7 @@
 import type { Config } from 'tailwindcss';
 
-const colors = require('./tailwind/colors.cjs');
-const boxShadow = require('./tailwind/box-shadow.cjs');
+const colors = require('./src/styles/tokens/colors.cjs');
+const boxShadow = require('./src/styles/tokens/box-shadow.cjs');
 
 const config: Config = {
   darkMode: ['class', '[data-dark-mode="true"]'],
