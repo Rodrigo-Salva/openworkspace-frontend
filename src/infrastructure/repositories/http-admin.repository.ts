@@ -48,7 +48,9 @@ export class HttpAdminRepository implements IAdminRepository {
 
   async listSsoProviders(): Promise<AdminSSOProvider[]> {
     const res: any = await apiClient.get('/api/admin/sso');
-    return res || [];
+    if (Array.isArray(res)) return res;
+    if (res?.providers && Array.isArray(res.providers)) return res.providers;
+    return [];
   }
 
   async createSsoProvider(dto: CreateAdminSSOProviderDTO): Promise<AdminSSOProvider> {

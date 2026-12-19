@@ -21,6 +21,7 @@ export class HttpCollabRepository implements ICollabRepository {
     await apiClient.post(
       `/api/workspace/v1/${payload.workspaceId}/collab/${payload.objectId}/web-update`,
       {
+        collab_type: 0,
         doc_state: payload.docState,
       },
     );

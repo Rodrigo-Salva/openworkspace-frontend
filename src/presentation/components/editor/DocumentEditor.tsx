@@ -7,6 +7,7 @@ import {
   Cloud,
   CheckCircle2,
   Clock,
+  AlertCircle,
   Sparkles,
   Heading1,
   Heading2,
@@ -17,12 +18,15 @@ import {
   Smile,
   LayoutGrid,
   Kanban,
+  Trash2,
+  Plus,
 } from 'lucide-react';
 import { View } from '@/domain/entities/view.entity';
 import { ViewLayout } from '@/domain/value-objects/view-layout.vo';
 import { useViewStore } from '@/presentation/stores/view.store';
 import { container } from '@/infrastructure/container';
 import { toast } from 'sonner';
+import { ConfirmDialog } from '../ui/confirm-dialog';
 
 interface DocumentEditorProps {
   view: View;
@@ -42,78 +46,194 @@ export function DocumentEditor({ view, workspaceId }: DocumentEditorProps) {
   const [title, setTitle] = useState(view.name || '');
   const [blocks, setBlocks] = useState<BlockItem[]>([
     { id: '1', type: 'h1', content: view.name || 'Título de la página' },
-    {
-      id: '2',
-      type: 'p',
-      content:
-        '¡Bienvenido a OpenWorkspace! Esta página está sincronizada en tiempo real con el backend en NestJS y PostgreSQL.',
-    },
-    {
-      id: '3',
-      type: 'todo',
-      content: 'Probar sincronización CRDT con Yjs',
-    },
-    {
-      id: '4',
-      type: 'todo',
-      content: 'Explorar las vistas de Tablero Kanban y Tabla Grid',
-      checked: false,
-    },
-    {
-      id: '5',
-      type: 'quote',
-      content:
-        'OpenWorkspace te da el control total sobre tus datos, documentos y notas con máxima privacidad.',
-    },
   ]);
 
-  const [isSaving, setIsSaving] = useState(false);
-  const [saveStatus, setSaveStatus] = useState<'saved' | 'saving' | 'synced'>('synced');
+  const [saveStatus, setSaveStatus] = useState<'synced' | 'saving' | 'error'>('synced');
+  const [blockToDelete, setBlockToDelete] = useState<BlockItem | null>(null);
   const ydocRef = useRef<Y.Doc | null>(null);
-  const isInitializedRef = useRef(false);
+  const syncTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const titleTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const latestBlocksRef = useRef<BlockItem[]>(blocks);
 
-  // Initialize Yjs Document and connect to Collab
+  // Sincronizar bloques en Yjs y enviar actualización al backend
+  const syncBlocksToYjs = useCallback((newBlocks: BlockItem[]) => {
+    latestBlocksRef.current = newBlocks;
+    if (!ydocRef.current) return;
+    setSaveStatus('saving');
+
+    if (syncTimeoutRef.current) {
+      clearTimeout(syncTimeoutRef.current);
+    }
+
+    syncTimeoutRef.current = setTimeout(async () => {
+      try {
+        const ydoc = ydocRef.current;
+        if (!ydoc) return;
+
+        // Guardar estructura completa de bloques
+        const ymap = ydoc.getMap('meta');
+        ymap.set('blocks', JSON.stringify(newBlocks));
+
+        // Actualizar texto plano para búsqueda e indexador
+        const ytext = ydoc.getText('content');
+        ytext.delete(0, ytext.length);
+        ytext.insert(0, newBlocks.map((b) => b.content).join('\n'));
+
+        const update = Y.encodeStateAsUpdate(ydoc);
+        await container.collab.sendUpdate({
+          objectId: view.viewId,
+          workspaceId,
+          docState: Array.from(update),
+        });
+
+        setSaveStatus('synced');
+      } catch (err) {
+        console.error('Error al guardar documento:', err);
+        setSaveStatus('error');
+      }
+    }, 300);
+  }, [view.viewId, workspaceId]);
+
+  // Inicializar documento Yjs y cargar contenido persistente
   useEffect(() => {
     const ydoc = new Y.Doc();
     ydocRef.current = ydoc;
 
-    // Load existing collab binary from backend
+    const flushPendingSave = () => {
+      if (syncTimeoutRef.current && ydocRef.current && latestBlocksRef.current) {
+        clearTimeout(syncTimeoutRef.current);
+        syncTimeoutRef.current = null;
+        try {
+          const doc = ydocRef.current;
+          const ymap = doc.getMap('meta');
+          ymap.set('blocks', JSON.stringify(latestBlocksRef.current));
+          const update = Y.encodeStateAsUpdate(doc);
+          container.collab.sendUpdate({
+            objectId: view.viewId,
+            workspaceId,
+            docState: Array.from(update),
+          }).catch(() => {});
+        } catch {}
+      }
+    };
+
+    if (typeof window !== 'undefined') {
+      window.addEventListener('beforeunload', flushPendingSave);
+    }
+
+    // Cargar estado guardado desde el backend
     container.collab
       .loadDocument(workspaceId, view.viewId)
       .then((collabDoc) => {
         if (collabDoc.docState && collabDoc.docState.length > 0) {
           try {
             Y.applyUpdate(ydoc, new Uint8Array(collabDoc.docState));
-          } catch {
-            // Safe fallback
+            const ymap = ydoc.getMap('meta');
+            const savedBlocksStr = ymap.get('blocks') as string;
+            if (savedBlocksStr) {
+              const parsed = JSON.parse(savedBlocksStr);
+              if (Array.isArray(parsed) && parsed.length > 0) {
+                setBlocks(parsed);
+                latestBlocksRef.current = parsed;
+                setSaveStatus('synced');
+                return;
+              }
+            }
+            const text = ydoc.getText('content').toString();
+            if (text && text.trim().length > 0) {
+              const lines = text.split('\n');
+              const reconstructed = lines.map((line, idx) => ({
+                id: String(idx + 1),
+                type: idx === 0 ? ('h1' as const) : ('p' as const),
+                content: line,
+              }));
+              setBlocks(reconstructed);
+              latestBlocksRef.current = reconstructed;
+              setSaveStatus('synced');
+              return;
+            }
+          } catch (e) {
+            console.warn('Error al restaurar estado de documento Yjs:', e);
           }
         }
+
+        // Si es un documento nuevo sin bloques guardados, inicializar y persistir
+        const initialBlocks: BlockItem[] = [
+          { id: '1', type: 'h1', content: view.name || 'Título de la página' },
+          {
+            id: '2',
+            type: 'p',
+            content:
+              '¡Bienvenido a OpenWorkspace! Esta página está sincronizada en tiempo real con el backend en NestJS y PostgreSQL.',
+          },
+          {
+            id: '3',
+            type: 'todo',
+            content: 'Probar sincronización colaborativa CRDT con Yjs',
+            checked: false,
+          },
+          {
+            id: '4',
+            type: 'quote',
+            content:
+              'OpenWorkspace te da el control total sobre tus datos, documentos y notas con máxima privacidad.',
+          },
+        ];
+        setBlocks(initialBlocks);
+        latestBlocksRef.current = initialBlocks;
+        const ymap = ydoc.getMap('meta');
+        ymap.set('blocks', JSON.stringify(initialBlocks));
+        const update = Y.encodeStateAsUpdate(ydoc);
+        container.collab
+          .sendUpdate({
+            objectId: view.viewId,
+            workspaceId,
+            docState: Array.from(update),
+          })
+          .catch(() => {});
+        setSaveStatus('synced');
       })
       .catch(() => {
-        // Document initialized newly
+        // Fallback
       });
 
-    // Connect WebSocket for live updates
+    // Conectar WebSocket para cambios en vivo de otros clientes
     const unsubscribeWs = container.collab.connectRealtime(
       view.viewId,
       workspaceId,
       (update) => {
         try {
           Y.applyUpdate(ydoc, update);
+          const ymap = ydoc.getMap('meta');
+          const savedBlocksStr = ymap.get('blocks') as string;
+          if (savedBlocksStr) {
+            const parsed = JSON.parse(savedBlocksStr);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              setBlocks(parsed);
+              latestBlocksRef.current = parsed;
+            }
+          }
           setSaveStatus('synced');
         } catch {
-          // Ignore
+          // Ignorar
         }
       },
     );
 
     return () => {
+      if (typeof window !== 'undefined') {
+        window.removeEventListener('beforeunload', flushPendingSave);
+      }
+      flushPendingSave();
+      if (titleTimeoutRef.current) {
+        clearTimeout(titleTimeoutRef.current);
+      }
       unsubscribeWs();
       ydoc.destroy();
     };
   }, [view.viewId, workspaceId]);
 
-  // Sync title changes
+  // Sincronizar título
   useEffect(() => {
     setTitle(view.name || '');
   }, [view.name]);
@@ -123,69 +243,79 @@ export function DocumentEditor({ view, workspaceId }: DocumentEditorProps) {
     setTitle(newTitle);
     setSaveStatus('saving');
 
-    // Debounced save
-    const timeout = setTimeout(async () => {
+    if (titleTimeoutRef.current) {
+      clearTimeout(titleTimeoutRef.current);
+    }
+
+    titleTimeoutRef.current = setTimeout(async () => {
       try {
         await updateViewTitle(workspaceId, view.viewId, newTitle);
-        setSaveStatus('saved');
+        setSaveStatus('synced');
       } catch {
-        // Safe ignore
+        setSaveStatus('error');
       }
-    }, 600);
-
-    return () => clearTimeout(timeout);
+    }, 400);
   };
 
   const handleBlockChange = (id: string, newContent: string) => {
-    setBlocks((prev) =>
-      prev.map((b) => (b.id === id ? { ...b, content: newContent } : b)),
-    );
-    triggerYjsSync();
+    setBlocks((prev) => {
+      const updated = prev.map((b) => (b.id === id ? { ...b, content: newContent } : b));
+      syncBlocksToYjs(updated);
+      return updated;
+    });
   };
 
   const handleToggleTodo = (id: string) => {
-    setBlocks((prev) =>
-      prev.map((b) => (b.id === id ? { ...b, checked: !b.checked } : b)),
-    );
-    triggerYjsSync();
+    setBlocks((prev) => {
+      const updated = prev.map((b) => (b.id === id ? { ...b, checked: !b.checked } : b));
+      syncBlocksToYjs(updated);
+      return updated;
+    });
   };
 
   const handleAddBlock = (afterId: string, type: BlockItem['type'] = 'p') => {
-    const newBlock: BlockItem = {
-      id: String(Date.now()),
-      type,
-      content: '',
-      checked: false,
-    };
-    const index = blocks.findIndex((b) => b.id === afterId);
-    const newBlocks = [...blocks];
-    newBlocks.splice(index + 1, 0, newBlock);
-    setBlocks(newBlocks);
-    triggerYjsSync();
+    setBlocks((prev) => {
+      const newBlock: BlockItem = {
+        id: String(Date.now()),
+        type,
+        content: '',
+        checked: false,
+      };
+      const index = prev.findIndex((b) => b.id === afterId);
+      const updated = [...prev];
+      updated.splice(index + 1, 0, newBlock);
+      syncBlocksToYjs(updated);
+      return updated;
+    });
   };
 
-  const triggerYjsSync = useCallback(async () => {
-    if (!ydocRef.current) return;
-    setSaveStatus('saving');
+  const handleDeleteBlock = (id: string) => {
+    setBlocks((prev) => {
+      if (prev.length <= 1) {
+        const resetBlock: BlockItem[] = [{ id: String(Date.now()), type: 'p', content: '' }];
+        syncBlocksToYjs(resetBlock);
+        return resetBlock;
+      }
+      const updated = prev.filter((b) => b.id !== id);
+      syncBlocksToYjs(updated);
+      return updated;
+    });
+  };
 
-    try {
-      const ydoc = ydocRef.current;
-      const ytext = ydoc.getText('content');
-      ytext.delete(0, ytext.length);
-      ytext.insert(0, blocks.map((b) => b.content).join('\n'));
-
-      const update = Y.encodeStateAsUpdate(ydoc);
-      await container.collab.sendUpdate({
-        objectId: view.viewId,
-        workspaceId,
-        docState: Array.from(update),
-      });
-
-      setSaveStatus('synced');
-    } catch {
-      setSaveStatus('saved');
+  const handleRequestDeleteBlock = (block: BlockItem) => {
+    if (!block.content || !block.content.trim()) {
+      handleDeleteBlock(block.id);
+      return;
     }
-  }, [blocks, view.viewId, workspaceId]);
+    setBlockToDelete(block);
+  };
+
+  const handleConfirmDeleteBlock = () => {
+    if (!blockToDelete) return;
+    handleDeleteBlock(blockToDelete.id);
+    setBlockToDelete(null);
+    toast.success('Bloque eliminado');
+  };
 
   return (
     <div className="max-w-4xl mx-auto px-6 py-10 w-full select-text">
@@ -196,15 +326,22 @@ export function DocumentEditor({ view, workspaceId }: DocumentEditorProps) {
             📝
           </span>
           <div className="flex items-center gap-1.5 text-xs text-gray-400">
-            {saveStatus === 'saving' ? (
-              <span className="flex items-center gap-1 text-amber-500">
+            {saveStatus === 'saving' && (
+              <span className="flex items-center gap-1 text-amber-500 font-medium">
                 <Clock className="w-3.5 h-3.5 animate-pulse" />
                 <span>Guardando...</span>
               </span>
-            ) : (
-              <span className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
+            )}
+            {saveStatus === 'synced' && (
+              <span className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-medium">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span>Guardado en la nube</span>
+              </span>
+            )}
+            {saveStatus === 'error' && (
+              <span className="flex items-center gap-1 text-red-500 font-medium">
+                <AlertCircle className="w-3.5 h-3.5" />
+                <span>Error al guardar</span>
               </span>
             )}
           </div>
@@ -257,10 +394,11 @@ export function DocumentEditor({ view, workspaceId }: DocumentEditorProps) {
       {/* Document Blocks */}
       <div className="space-y-3">
         {blocks.map((block) => {
+          let blockContent = null;
+
           if (block.type === 'h1') {
-            return (
+            blockContent = (
               <input
-                key={block.id}
                 type="text"
                 value={block.content}
                 onChange={(e) => handleBlockChange(block.id, e.target.value)}
@@ -268,24 +406,19 @@ export function DocumentEditor({ view, workspaceId }: DocumentEditorProps) {
                 className="w-full text-2xl font-bold text-gray-900 dark:text-gray-100 bg-transparent border-none outline-none placeholder:text-gray-300"
               />
             );
-          }
-
-          if (block.type === 'h2') {
-            return (
+          } else if (block.type === 'h2') {
+            blockContent = (
               <input
-                key={block.id}
                 type="text"
                 value={block.content}
                 onChange={(e) => handleBlockChange(block.id, e.target.value)}
                 placeholder="Subtítulo..."
-                className="w-full text-xl font-semibold text-gray-800 dark:text-gray-200 bg-transparent border-none outline-none mt-4 placeholder:text-gray-300"
+                className="w-full text-xl font-semibold text-gray-800 dark:text-gray-200 bg-transparent border-none outline-none mt-2 placeholder:text-gray-300"
               />
             );
-          }
-
-          if (block.type === 'todo') {
-            return (
-              <div key={block.id} className="flex items-start gap-2.5 group">
+          } else if (block.type === 'todo') {
+            blockContent = (
+              <div className="flex items-start gap-2.5 flex-1">
                 <input
                   type="checkbox"
                   checked={block.checked}
@@ -305,14 +438,9 @@ export function DocumentEditor({ view, workspaceId }: DocumentEditorProps) {
                 />
               </div>
             );
-          }
-
-          if (block.type === 'quote') {
-            return (
-              <div
-                key={block.id}
-                className="border-l-4 border-[#00bcf0] pl-4 py-1.5 my-2 bg-[#e0f8ff]/30 dark:bg-[#005174]/20 rounded-r-lg"
-              >
+          } else if (block.type === 'quote') {
+            blockContent = (
+              <div className="border-l-4 border-[#00bcf0] pl-4 py-1.5 my-1 bg-[#e0f8ff]/30 dark:bg-[#005174]/20 rounded-r-lg flex-1">
                 <textarea
                   value={block.content}
                   onChange={(e) => handleBlockChange(block.id, e.target.value)}
@@ -322,14 +450,9 @@ export function DocumentEditor({ view, workspaceId }: DocumentEditorProps) {
                 />
               </div>
             );
-          }
-
-          if (block.type === 'code') {
-            return (
-              <div
-                key={block.id}
-                className="bg-[#1a202c] dark:bg-[#0f111c] text-gray-100 p-4 rounded-xl font-mono text-xs my-3 border border-[#384967]"
-              >
+          } else if (block.type === 'code') {
+            blockContent = (
+              <div className="bg-[#1a202c] dark:bg-[#0f111c] text-gray-100 p-4 rounded-xl font-mono text-xs my-2 border border-[#384967] flex-1">
                 <textarea
                   value={block.content}
                   onChange={(e) => handleBlockChange(block.id, e.target.value)}
@@ -339,18 +462,30 @@ export function DocumentEditor({ view, workspaceId }: DocumentEditorProps) {
                 />
               </div>
             );
+          } else {
+            // Default: Paragraph
+            blockContent = (
+              <textarea
+                value={block.content}
+                onChange={(e) => handleBlockChange(block.id, e.target.value)}
+                placeholder="Escribe algo o añade nuevos bloques..."
+                rows={2}
+                className="w-full text-sm text-gray-700 dark:text-gray-300 bg-transparent border-none outline-none resize-none leading-relaxed placeholder:text-gray-300 dark:placeholder:text-gray-700"
+              />
+            );
           }
 
-          // Default: Paragraph
           return (
-            <textarea
-              key={block.id}
-              value={block.content}
-              onChange={(e) => handleBlockChange(block.id, e.target.value)}
-              placeholder="Escribe algo o pulsa '/' para ver opciones..."
-              rows={2}
-              className="w-full text-sm text-gray-700 dark:text-gray-300 bg-transparent border-none outline-none resize-none leading-relaxed placeholder:text-gray-300 dark:placeholder:text-gray-700"
-            />
+            <div key={block.id} className="group relative flex items-start gap-2">
+              <div className="flex-1">{blockContent}</div>
+              <button
+                onClick={() => handleRequestDeleteBlock(block)}
+                className="opacity-0 group-hover:opacity-100 text-gray-400 hover:text-red-500 transition-opacity p-1 rounded mt-1 shrink-0"
+                title="Eliminar bloque"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+              </button>
+            </div>
           );
         })}
       </div>
@@ -359,11 +494,24 @@ export function DocumentEditor({ view, workspaceId }: DocumentEditorProps) {
       <div className="pt-6">
         <button
           onClick={() => handleAddBlock(blocks[blocks.length - 1]?.id || '1', 'p')}
-          className="text-xs text-gray-400 hover:text-[#0092d6] transition-colors flex items-center gap-1.5 py-2"
+          className="text-xs text-gray-400 hover:text-[#0092d6] transition-colors flex items-center gap-1.5 py-2 font-medium"
         >
-          <span>+ Añadir nuevo bloque de texto</span>
+          <Plus className="w-3.5 h-3.5" />
+          <span>Añadir nuevo bloque de texto</span>
         </button>
       </div>
+
+      {/* Confirmación para eliminar bloque con contenido */}
+      <ConfirmDialog
+        isOpen={Boolean(blockToDelete)}
+        title="¿Eliminar bloque de contenido?"
+        message="Este bloque contiene texto. ¿Estás seguro de que deseas eliminarlo?"
+        confirmText="Eliminar bloque"
+        cancelText="Cancelar"
+        variant="danger"
+        onConfirm={handleConfirmDeleteBlock}
+        onCancel={() => setBlockToDelete(null)}
+      />
     </div>
   );
 }

@@ -19,6 +19,7 @@ import { View } from '@/domain/entities/view.entity';
 import { ViewLayout } from '@/domain/value-objects/view-layout.vo';
 import { useViewStore } from '@/presentation/stores/view.store';
 import { toast } from 'sonner';
+import { ConfirmDialog } from '@/presentation/components/ui/confirm-dialog';
 
 interface PageTreeItemProps {
   view: View;
@@ -85,8 +86,14 @@ export function PageTreeItem({
     }
   };
 
-  const handleMoveToTrash = async (e: React.MouseEvent) => {
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+
+  const handleRequestMoveToTrash = (e: React.MouseEvent) => {
     e.stopPropagation();
+    setShowDeleteConfirm(true);
+  };
+
+  const handleConfirmMoveToTrash = async () => {
     try {
       await moveToTrash(workspaceId, view.viewId);
       toast.success('Página movida a la papelera');
@@ -95,6 +102,8 @@ export function PageTreeItem({
       }
     } catch {
       toast.error('Error al mover a papelera');
+    } finally {
+      setShowDeleteConfirm(false);
     }
   };
 
@@ -155,7 +164,7 @@ export function PageTreeItem({
             <Star className={clsx('w-3.5 h-3.5', view.isFavorite && 'fill-current')} />
           </button>
           <button
-            onClick={handleMoveToTrash}
+            onClick={handleRequestMoveToTrash}
             title="Mover a papelera"
             className="p-1 rounded hover:bg-red-100 dark:hover:bg-red-900/40 text-gray-400 hover:text-red-600"
           >
@@ -178,6 +187,18 @@ export function PageTreeItem({
           ))}
         </div>
       )}
+
+      {/* Diálogo de confirmación para eliminar página */}
+      <ConfirmDialog
+        isOpen={showDeleteConfirm}
+        title="¿Mover a la papelera?"
+        message={`¿Estás seguro de que deseas mover «${view.name || 'Sin título'}» a la papelera?`}
+        confirmText="Mover a papelera"
+        cancelText="Cancelar"
+        variant="danger"
+        onConfirm={handleConfirmMoveToTrash}
+        onCancel={() => setShowDeleteConfirm(false)}
+      />
     </div>
   );
 }

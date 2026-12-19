@@ -52,12 +52,12 @@ export default function DocumentViewPage() {
   // Render view by layout
   switch (activeView.layout) {
     case ViewLayout.Board:
-      return <KanbanBoard view={activeView} workspaceId={workspaceId} />;
+      return <KanbanBoard key={activeView.viewId} view={activeView} workspaceId={workspaceId} />;
     case ViewLayout.Grid:
     case ViewLayout.Calendar:
-      return <GridTable view={activeView} workspaceId={workspaceId} />;
+      return <GridTable key={activeView.viewId} view={activeView} workspaceId={workspaceId} />;
     case ViewLayout.Document:
     default:
-      return <DocumentEditor view={activeView} workspaceId={workspaceId} />;
+      return <DocumentEditor key={activeView.viewId} view={activeView} workspaceId={workspaceId} />;
   }
 }

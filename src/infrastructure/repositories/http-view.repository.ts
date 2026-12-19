@@ -23,7 +23,13 @@ export class HttpViewRepository implements IViewRepository {
       layout: params.layout,
       parent_view_id: params.parentViewId || null,
     });
-    return this.mapView(data);
+    return this.mapView({
+      ...data,
+      workspace_id: data.workspace_id || params.workspaceId,
+      name: data.name || params.name,
+      layout: data.layout !== undefined ? data.layout : params.layout,
+      parent_view_id: data.parent_view_id !== undefined ? data.parent_view_id : params.parentViewId,
+    });
   }
 
   async updateView(workspaceId: string, viewId: string, params: UpdateViewParams): Promise<View> {
@@ -36,7 +42,13 @@ export class HttpViewRepository implements IViewRepository {
         extra: params.extra,
       },
     );
-    return this.mapView(data);
+    return this.mapView({
+      ...data,
+      view_id: data.view_id || viewId,
+      workspace_id: data.workspace_id || workspaceId,
+      name: data.name !== undefined ? data.name : params.name,
+      layout: data.layout !== undefined ? data.layout : params.layout,
+    });
   }
 
   async toggleFavorite(workspaceId: string, viewId: string): Promise<View> {
@@ -70,7 +82,7 @@ export class HttpViewRepository implements IViewRepository {
 
   private mapView(item: any): View {
     return {
-      viewId: item.view_id || item.viewId,
+      viewId: item.view_id || item.viewId || item.id,
       workspaceId: item.workspace_id || item.workspaceId,
       parentViewId: item.parent_view_id ?? item.parentViewId ?? null,
       name: item.name || 'Untitled',
