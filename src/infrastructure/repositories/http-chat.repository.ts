@@ -31,17 +31,15 @@ export class HttpChatRepository implements IChatRepository {
     question: string,
     onDelta?: (chunk: string) => void,
   ): Promise<ChatMessage> {
-    // Send user message
+    // Guarda el mensaje del usuario
     await apiClient.post(`/api/chat/${workspaceId}/${chatId}/message/question`, {
       content: question,
     });
 
-    // Request answer
+    // Pide al backend que genere la respuesta real (OpenAI) a partir del historial del chat
     const answerData: any = await apiClient.post(
       `/api/chat/${workspaceId}/${chatId}/message/answer`,
-      {
-        content: `Respondiendo a: "${question}". En OpenWorkspace puedes organizar tus notas, bases de datos y colaborar en tiempo real.`,
-      },
+      {},
     );
 
     if (onDelta) {
