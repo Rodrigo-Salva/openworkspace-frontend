@@ -10,9 +10,20 @@ export interface Workspace {
 
 export interface WorkspaceMember {
   uid: string;
+  uuid?: string;
   workspaceId: string;
   role: 'owner' | 'admin' | 'member' | 'guest';
   name?: string;
   email?: string;
   avatarUrl?: string;
+}
+
+export interface WorkspaceInvite {
+  inviteId: string;
+  email: string;
+  roleId: number;
+  status: string;
+  createdAt: string;
+  expiresAt: string;
+  acceptUrl?: string;
 }

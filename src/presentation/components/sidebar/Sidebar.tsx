@@ -18,6 +18,7 @@ import {
   ChevronLeft,
   Menu,
   Shield,
+  Upload,
 } from 'lucide-react';
 import clsx from 'clsx';
 import { useAuthStore } from '@/presentation/stores/auth.store';
@@ -25,6 +26,7 @@ import { useWorkspaceStore } from '@/presentation/stores/workspace.store';
 import { useViewStore } from '@/presentation/stores/view.store';
 import { useUiStore } from '@/presentation/stores/ui.store';
 import { ViewLayout } from '@/domain/value-objects/view-layout.vo';
+import { container } from '@/infrastructure/container';
 import { PageTreeItem } from './PageTreeItem';
 import { Avatar } from '../ui/avatar';
 import { Modal } from '../ui/modal';
@@ -39,7 +41,9 @@ export function Sidebar() {
 
   const { user, signOut } = useAuthStore();
   const { workspaces, activeWorkspace, setActiveWorkspace, createWorkspace } = useWorkspaceStore();
-  const { views, favorites, createPage } = useViewStore();
+  const { views, favorites, createPage, loadFolderTree } = useViewStore();
+  const fileInputRef = React.useRef<HTMLInputElement>(null);
+  const [isImporting, setIsImporting] = useState(false);
   const {
     isSidebarOpen,
     toggleSidebar,
@@ -82,6 +86,39 @@ export function Sidebar() {
       toast.error('Error al crear el espacio');
     } finally {
       setCreatingWorkspace(false);
+    }
+  };
+
+  const handleImportFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file || !currentWorkspaceId) return;
+
+    const isCsv = file.name.toLowerCase().endsWith('.csv');
+    const isMarkdown = /\.(md|markdown)$/i.test(file.name);
+    if (!isCsv && !isMarkdown) {
+      toast.error('Solo se admiten archivos .md, .markdown o .csv');
+      return;
+    }
+
+    setIsImporting(true);
+    try {
+      const content = await file.text();
+      const result = await container.workspace.importFile(
+        currentWorkspaceId,
+        file.name,
+        isCsv ? 'csv' : 'markdown',
+        content,
+      );
+      await loadFolderTree(currentWorkspaceId);
+      toast.success(`"${result.name}" importado correctamente`);
+      if (result.layout === 'document') {
+        router.push(`/app/${currentWorkspaceId}/${result.viewId}`);
+      }
+    } catch (err: any) {
+      toast.error(err?.message || 'No se pudo importar el archivo');
+    } finally {
+      setIsImporting(false);
     }
   };
 
@@ -199,6 +236,22 @@ export function Sidebar() {
             <StickyNote className="w-3.5 h-3.5" />
             <span>Notas Rápidas</span>
           </button>
+
+          <button
+            onClick={() => fileInputRef.current?.click()}
+            disabled={isImporting}
+            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#59647a] dark:text-[#87a0bf] hover:bg-[#1F23290D] dark:hover:bg-[#2b394c] transition-colors disabled:opacity-50"
+          >
+            <Upload className="w-3.5 h-3.5 text-[#828282]" />
+            <span>{isImporting ? 'Importando...' : 'Importar Markdown / CSV'}</span>
+          </button>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept=".md,.markdown,.csv"
+            className="hidden"
+            onChange={handleImportFile}
+          />
         </div>
 
         {/* Tree & Pages Section */}

@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import {
   Menu,
@@ -18,6 +18,7 @@ import { useWorkspaceStore } from '@/presentation/stores/workspace.store';
 import { useViewStore } from '@/presentation/stores/view.store';
 import { useUiStore } from '@/presentation/stores/ui.store';
 import { Button } from '../ui/button';
+import { InviteModal } from '../workspace/InviteModal';
 
 export function Header() {
   const router = useRouter();
@@ -30,6 +31,7 @@ export function Header() {
     toggleAiChat,
     toggleQuickNotes,
   } = useUiStore();
+  const [isInviteOpen, setIsInviteOpen] = useState(false);
 
   return (
     <header className="h-12 border-b border-gray-200/80 dark:border-gray-800 bg-white/70 dark:bg-gray-900/70 backdrop-blur-md px-4 flex items-center justify-between z-10 shrink-0 select-none">
@@ -91,6 +93,18 @@ export function Header() {
           <StickyNote className="w-4 h-4" />
         </button>
 
+        {/* Share / Invite */}
+        {activeWorkspace && (
+          <button
+            onClick={() => setIsInviteOpen(true)}
+            className="flex items-center gap-1.5 text-xs text-gray-500 hover:text-gray-900 dark:hover:text-gray-200 bg-gray-100 dark:bg-gray-800 px-2.5 py-1.5 rounded-lg transition-colors"
+            title="Compartir / invitar colaboradores"
+          >
+            <Share2 className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Compartir</span>
+          </button>
+        )}
+
         {/* AI Assistant */}
         <Button
           onClick={toggleAiChat}
@@ -125,6 +139,15 @@ export function Header() {
           </svg>
         </button>
       </div>
+
+      {activeWorkspace && (
+        <InviteModal
+          isOpen={isInviteOpen}
+          onClose={() => setIsInviteOpen(false)}
+          workspaceId={activeWorkspace.workspaceId}
+          workspaceName={activeWorkspace.workspaceName}
+        />
+      )}
     </header>
   );
 }
