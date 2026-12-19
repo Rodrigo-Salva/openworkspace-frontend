@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Server, Shield, Database, Users, Layers, KeyRound } from 'lucide-react';
+import { ArrowRight, Server, Shield, Database, Users, Layers, KeyRound, ShieldAlert } from 'lucide-react';
 import { AdminHeader } from '@/presentation/components/admin/AdminHeader';
 import { AdminStatsCards } from '@/presentation/components/admin/AdminStatsCards';
 import { AdminStats } from '@/domain/entities/admin.entity';
@@ -12,21 +12,16 @@ import { Spinner } from '@/presentation/components/ui/avatar';
 export default function AdminDashboardPage() {
   const [stats, setStats] = useState<AdminStats | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [accessError, setAccessError] = useState<string | null>(null);
 
   useEffect(() => {
     container.admin
       .getStats()
       .then(setStats)
-      .catch(() => {
-        // Fallback default
-        setStats({
-          total_users: 1,
-          total_workspaces: 1,
-          total_views: 3,
-          total_collabs: 3,
-          total_storage_bytes: '1048576',
-          total_files: 2,
-        });
+      .catch((err) => {
+        setAccessError(
+          err?.message || 'No se pudieron cargar las métricas del servidor.',
+        );
       })
       .finally(() => setIsLoading(false));
   }, []);
@@ -42,6 +37,12 @@ export default function AdminDashboardPage() {
         {isLoading ? (
           <div className="flex items-center justify-center py-20">
             <Spinner className="w-8 h-8 text-[#00bcf0]" />
+          </div>
+        ) : accessError ? (
+          <div className="flex flex-col items-center justify-center py-20 text-center gap-2">
+            <ShieldAlert className="w-8 h-8 text-red-500" />
+            <p className="text-sm font-semibold text-gray-700 dark:text-gray-200">Acceso restringido</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400 max-w-sm">{accessError}</p>
           </div>
         ) : stats ? (
           <>
