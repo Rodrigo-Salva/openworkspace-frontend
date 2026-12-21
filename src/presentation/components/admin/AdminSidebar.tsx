@@ -48,19 +48,19 @@ export function AdminSidebar() {
   };
 
   return (
-    <aside className="w-64 h-screen bg-[#F7F8FC] dark:bg-[#232b38] border-r border-[#1F232918] dark:border-[#384967] flex flex-col shrink-0 select-none z-20">
+    <aside className="w-64 h-screen bg-[#F7F8FC] dark:bg-[#202020] border-r border-[#1F232918] dark:border-[#373737] flex flex-col shrink-0 select-none z-20">
       {/* Brand Header */}
-      <div className="p-4 border-b border-[#1F232914] dark:border-[#384967] flex items-center gap-3">
-        <div className="w-8 h-8 rounded-lg bg-[#00bcf0] flex items-center justify-center p-1.5 shadow-sm shrink-0">
-          <img src="/openworkspace.svg" alt="OpenWorkspace" className="w-full h-full object-contain" />
+      <div className="p-4 border-b border-[#1F232914] dark:border-[#373737] flex items-center gap-3">
+        <div className="w-8 h-8 rounded-lg bg-[#144ac7] flex items-center justify-center p-1.5 shadow-sm shrink-0">
+          <img src="/worksabero-icon.png" alt="WorkSabero" className="w-full h-full object-contain" />
         </div>
         <div className="overflow-hidden">
-          <h2 className="text-xs font-bold text-[#333333] dark:text-[#e2e9f2] truncate">
-            OpenWorkspace Admin
+          <h2 className="text-xs font-bold text-[#333333] dark:text-[#e9e9e7] truncate">
+            WorkSabero Admin
           </h2>
           <div className="flex items-center gap-1 mt-0.5">
-            <Shield className="w-3 h-3 text-[#00bcf0]" />
-            <span className="text-[10px] text-[#0092d6] dark:text-[#52d1f4] font-semibold">
+            <Shield className="w-3 h-3 text-[#144ac7]" />
+            <span className="text-[10px] text-[#113fa9] dark:text-[#5179d6] font-semibold">
               Consola del Sistema
             </span>
           </div>
@@ -82,11 +82,11 @@ export function AdminSidebar() {
               className={clsx(
                 'flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium transition-colors',
                 active
-                  ? 'bg-[#e0f8ff] text-[#0092d6] dark:bg-[#3c4557] dark:text-[#52d1f4] font-semibold shadow-xs'
-                  : 'text-[#333333] dark:text-[#e2e9f2] hover:bg-[#1F23290D] dark:hover:bg-[#2b394c]',
+                  ? 'bg-[#e0e7f8] text-[#113fa9] dark:bg-[#373737] dark:text-[#5179d6] font-semibold shadow-xs'
+                  : 'text-[#333333] dark:text-[#e9e9e7] hover:bg-[#1F23290D] dark:hover:bg-[#2f2f2f]',
               )}
             >
-              <Icon className={clsx('w-4 h-4', active ? 'text-[#0092d6] dark:text-[#52d1f4]' : 'text-[#828282]')} />
+              <Icon className={clsx('w-4 h-4', active ? 'text-[#113fa9] dark:text-[#5179d6]' : 'text-[#828282]')} />
               <span>{item.name}</span>
             </Link>
           );
@@ -94,10 +94,10 @@ export function AdminSidebar() {
       </nav>
 
       {/* Bottom Back Link */}
-      <div className="p-3 border-t border-[#1F232914] dark:border-[#384967] bg-[#F7F8FC] dark:bg-[#232b38]">
+      <div className="p-3 border-t border-[#1F232914] dark:border-[#373737] bg-[#F7F8FC] dark:bg-[#202020]">
         <Link
           href="/app"
-          className="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-[#59647a] dark:text-[#87a0bf] hover:bg-[#1F23290D] dark:hover:bg-[#2b394c] transition-colors"
+          className="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-[#4d4d4d] dark:text-[#9b9b9b] hover:bg-[#1F23290D] dark:hover:bg-[#2f2f2f] transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Volver al Workspace</span>

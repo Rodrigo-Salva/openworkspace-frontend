@@ -70,7 +70,7 @@ export function AdminSsoPanel({ initialProviders }: AdminSsoPanelProps) {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <p className="text-xs text-[#828282] dark:text-[#87a0bf]">
+        <p className="text-xs text-[#828282] dark:text-[#9b9b9b]">
           Configura autenticación empresarial delegada con Okta, Google Workspace, Azure AD o proveedores SAML 2.0.
         </p>
         <Button size="sm" onClick={() => setModalOpen(true)} className="text-xs">
@@ -81,7 +81,7 @@ export function AdminSsoPanel({ initialProviders }: AdminSsoPanelProps) {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {(!Array.isArray(providers) || providers.length === 0) ? (
-          <div className="col-span-2 p-8 text-center bg-white dark:bg-[#1a202c] rounded-xl border border-[#1F232918] dark:border-[#384967] text-gray-400 text-xs">
+          <div className="col-span-2 p-8 text-center bg-white dark:bg-[#191919] rounded-xl border border-[#1F232918] dark:border-[#373737] text-gray-400 text-xs">
             <Shield className="w-8 h-8 text-gray-300 mx-auto mb-2" />
             <p>No hay proveedores SSO configurados aún.</p>
             <Button
@@ -97,14 +97,14 @@ export function AdminSsoPanel({ initialProviders }: AdminSsoPanelProps) {
           providers.map((p) => (
             <div
               key={p.provider_id}
-              className="p-5 bg-white dark:bg-[#232b38] rounded-xl border border-[#1F232918] dark:border-[#384967] shadow-xs flex items-start justify-between"
+              className="p-5 bg-white dark:bg-[#202020] rounded-xl border border-[#1F232918] dark:border-[#373737] shadow-xs flex items-start justify-between"
             >
               <div className="flex items-start gap-3">
-                <div className="p-2 rounded-lg bg-[#e0f8ff] text-[#0092d6] dark:bg-[#005174]/40 dark:text-[#52d1f4] shrink-0">
+                <div className="p-2 rounded-lg bg-[#e0e7f8] text-[#113fa9] dark:bg-[#0a2667]/40 dark:text-[#5179d6] shrink-0">
                   <KeyRound className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-[#333333] dark:text-[#e2e9f2]">
+                  <h4 className="text-xs font-bold text-[#333333] dark:text-[#e9e9e7]">
                     {p.name}
                   </h4>
                   <span className="inline-block mt-1 text-[10px] font-semibold uppercase tracking-wider bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 px-2 py-0.5 rounded">
@@ -145,7 +145,7 @@ export function AdminSsoPanel({ initialProviders }: AdminSsoPanelProps) {
             <select
               value={providerType}
               onChange={(e) => setProviderType(e.target.value)}
-              className="w-full px-3.5 py-2 text-sm bg-white dark:bg-[#1a202c] border border-[#1F232918] dark:border-[#384967] rounded-lg outline-none focus:ring-2 focus:ring-[#00bcf0]"
+              className="w-full px-3.5 py-2 text-sm bg-white dark:bg-[#191919] border border-[#1F232918] dark:border-[#373737] rounded-lg outline-none focus:ring-2 focus:ring-[#144ac7]"
             >
               <option value="saml">SAML 2.0 (Okta, Azure AD)</option>
               <option value="oidc">OpenID Connect (OIDC)</option>

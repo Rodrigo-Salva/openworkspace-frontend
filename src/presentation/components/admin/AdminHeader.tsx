@@ -26,17 +26,17 @@ export function AdminHeader({ title, description }: AdminHeaderProps) {
   };
 
   return (
-    <header className="h-14 border-b border-[#1F232914] dark:border-[#384967] bg-white/80 dark:bg-[#1a202c]/80 backdrop-blur-md px-6 flex items-center justify-between z-10 shrink-0">
+    <header className="h-14 border-b border-[#1F232914] dark:border-[#373737] bg-white/80 dark:bg-[#191919]/80 backdrop-blur-md px-6 flex items-center justify-between z-10 shrink-0">
       <div>
-        <h1 className="text-sm font-bold text-[#333333] dark:text-[#e2e9f2] flex items-center gap-2">
+        <h1 className="text-sm font-bold text-[#333333] dark:text-[#e9e9e7] flex items-center gap-2">
           <span>{title}</span>
-          <span className="text-[10px] font-semibold bg-[#e0f8ff] text-[#0092d6] dark:bg-[#005174]/40 dark:text-[#52d1f4] px-2 py-0.5 rounded-full flex items-center gap-1">
+          <span className="text-[10px] font-semibold bg-[#e0e7f8] text-[#113fa9] dark:bg-[#0a2667]/40 dark:text-[#5179d6] px-2 py-0.5 rounded-full flex items-center gap-1">
             <ShieldCheck className="w-3 h-3" />
             Superadmin
           </span>
         </h1>
         {description && (
-          <p className="text-[11px] text-[#828282] dark:text-[#87a0bf] mt-0.5">
+          <p className="text-[11px] text-[#828282] dark:text-[#9b9b9b] mt-0.5">
             {description}
           </p>
         )}
@@ -46,7 +46,7 @@ export function AdminHeader({ title, description }: AdminHeaderProps) {
         {/* Theme toggle */}
         <button
           onClick={toggleTheme}
-          className="p-1.5 rounded-lg text-[#828282] hover:text-[#333333] dark:hover:text-[#e2e9f2] hover:bg-[#1F23290D] dark:hover:bg-[#2b394c] transition-colors"
+          className="p-1.5 rounded-lg text-[#828282] hover:text-[#333333] dark:hover:text-[#e9e9e7] hover:bg-[#1F23290D] dark:hover:bg-[#2f2f2f] transition-colors"
           title="Cambiar tema claro/oscuro"
         >
           <Sun className="w-4 h-4 hidden dark:block" />
@@ -54,13 +54,13 @@ export function AdminHeader({ title, description }: AdminHeaderProps) {
         </button>
 
         {/* User preview */}
-        <div className="flex items-center gap-2 pl-2 border-l border-[#1F232914] dark:border-[#384967]">
+        <div className="flex items-center gap-2 pl-2 border-l border-[#1F232914] dark:border-[#373737]">
           <Avatar name={user?.name || user?.email || 'A'} size="sm" />
           <div className="hidden sm:block text-left">
-            <p className="text-xs font-semibold text-[#333333] dark:text-[#e2e9f2] leading-tight">
+            <p className="text-xs font-semibold text-[#333333] dark:text-[#e9e9e7] leading-tight">
               {user?.name || 'Administrador'}
             </p>
-            <p className="text-[10px] text-[#828282] dark:text-[#87a0bf]">
+            <p className="text-[10px] text-[#828282] dark:text-[#9b9b9b]">
               {user?.email}
             </p>
           </div>

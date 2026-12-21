@@ -111,7 +111,7 @@ export function AdminUsersTable({ initialUsers }: AdminUsersTableProps) {
             placeholder="Buscar por email o nombre..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 text-xs bg-white dark:bg-[#232b38] border border-[#1F232918] dark:border-[#384967] rounded-lg outline-none focus:ring-1 focus:ring-[#00bcf0] text-[#333333] dark:text-[#e2e9f2]"
+            className="w-full pl-9 pr-3 py-1.5 text-xs bg-white dark:bg-[#202020] border border-[#1F232918] dark:border-[#373737] rounded-lg outline-none focus:ring-1 focus:ring-[#144ac7] text-[#333333] dark:text-[#e9e9e7]"
           />
         </div>
 
@@ -126,10 +126,10 @@ export function AdminUsersTable({ initialUsers }: AdminUsersTableProps) {
       </div>
 
       {/* Users Table */}
-      <div className="overflow-x-auto rounded-xl border border-[#1F232918] dark:border-[#384967] bg-white dark:bg-[#1a202c] shadow-xs">
+      <div className="overflow-x-auto rounded-xl border border-[#1F232918] dark:border-[#373737] bg-white dark:bg-[#191919] shadow-xs">
         <table className="w-full text-left text-xs border-collapse">
           <thead>
-            <tr className="bg-[#F7F8FC] dark:bg-[#232b38] border-b border-[#1F232918] dark:border-[#384967] text-[#828282] font-semibold select-none">
+            <tr className="bg-[#F7F8FC] dark:bg-[#202020] border-b border-[#1F232918] dark:border-[#373737] text-[#828282] font-semibold select-none">
               <th className="py-3 px-4">Usuario</th>
               <th className="py-3 px-4">Correo Electrónico</th>
               <th className="py-3 px-4">Workspaces</th>
@@ -137,7 +137,7 @@ export function AdminUsersTable({ initialUsers }: AdminUsersTableProps) {
               <th className="py-3 px-4 text-right">Acciones</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#1F232910] dark:divide-[#384967]">
+          <tbody className="divide-y divide-[#1F232910] dark:divide-[#373737]">
             {filteredUsers.length === 0 ? (
               <tr>
                 <td colSpan={5} className="py-8 text-center text-gray-400 text-xs">
@@ -148,13 +148,13 @@ export function AdminUsersTable({ initialUsers }: AdminUsersTableProps) {
               filteredUsers.map((u) => (
                 <tr
                   key={u.id}
-                  className="hover:bg-[#1F232906] dark:hover:bg-[#2b394c]/40 transition-colors"
+                  className="hover:bg-[#1F232906] dark:hover:bg-[#2f2f2f]/40 transition-colors"
                 >
                   <td className="py-3 px-4">
                     <div className="flex items-center gap-2.5">
                       <Avatar name={u.name || u.email} size="sm" />
                       <div>
-                        <p className="font-semibold text-[#333333] dark:text-[#e2e9f2]">
+                        <p className="font-semibold text-[#333333] dark:text-[#e9e9e7]">
                           {u.name || 'Sin nombre'}
                         </p>
                         <p className="text-[10px] text-gray-400 font-mono">
@@ -163,15 +163,15 @@ export function AdminUsersTable({ initialUsers }: AdminUsersTableProps) {
                       </div>
                     </div>
                   </td>
-                  <td className="py-3 px-4 font-mono text-[#59647a] dark:text-[#87a0bf]">
+                  <td className="py-3 px-4 font-mono text-[#4d4d4d] dark:text-[#9b9b9b]">
                     {u.email}
                   </td>
                   <td className="py-3 px-4">
-                    <span className="bg-[#e0f8ff] text-[#0092d6] dark:bg-[#005174]/40 dark:text-[#52d1f4] px-2 py-0.5 rounded font-semibold text-[11px]">
+                    <span className="bg-[#e0e7f8] text-[#113fa9] dark:bg-[#0a2667]/40 dark:text-[#5179d6] px-2 py-0.5 rounded font-semibold text-[11px]">
                       {u.workspaces_count || 0} workspaces
                     </span>
                   </td>
-                  <td className="py-3 px-4 text-[#828282] dark:text-[#87a0bf] text-[11px]">
+                  <td className="py-3 px-4 text-[#828282] dark:text-[#9b9b9b] text-[11px]">
                     {new Date(u.created_at).toLocaleDateString()}
                   </td>
                   <td className="py-3 px-4 text-right">
@@ -179,7 +179,7 @@ export function AdminUsersTable({ initialUsers }: AdminUsersTableProps) {
                       <button
                         onClick={() => handleGenerateMagicLink(u.email)}
                         title="Generar Magic Link de acceso"
-                        className="p-1.5 rounded-lg text-gray-400 hover:text-[#0092d6] hover:bg-[#e0f8ff]/50 transition-colors"
+                        className="p-1.5 rounded-lg text-gray-400 hover:text-[#113fa9] hover:bg-[#e0e7f8]/50 transition-colors"
                       >
                         <Mail className="w-3.5 h-3.5" />
                       </button>

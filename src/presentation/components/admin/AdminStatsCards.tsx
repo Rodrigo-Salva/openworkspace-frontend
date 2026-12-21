@@ -22,7 +22,7 @@ export function AdminStatsCards({ stats }: AdminStatsCardsProps) {
       title: 'Usuarios Registrados',
       value: stats.total_users,
       icon: Users,
-      color: 'bg-[#e0f8ff] text-[#0092d6] dark:bg-[#005174]/40 dark:text-[#52d1f4]',
+      color: 'bg-[#e0e7f8] text-[#113fa9] dark:bg-[#0a2667]/40 dark:text-[#5179d6]',
       sub: 'Cuentas activas en PostgreSQL',
     },
     {
@@ -36,7 +36,7 @@ export function AdminStatsCards({ stats }: AdminStatsCardsProps) {
       title: 'Páginas y Vistas',
       value: stats.total_views,
       icon: FileText,
-      color: 'bg-purple-50 text-purple-600 dark:bg-purple-950/40 dark:text-purple-400',
+      color: 'bg-red-50 text-red-600 dark:bg-red-950/40 dark:text-red-400',
       sub: `${stats.total_collabs} documentos CRDT Yjs`,
     },
     {
@@ -55,10 +55,10 @@ export function AdminStatsCards({ stats }: AdminStatsCardsProps) {
         return (
           <div
             key={idx}
-            className="p-5 bg-white dark:bg-[#232b38] rounded-xl border border-[#1F232914] dark:border-[#384967] shadow-xs flex flex-col justify-between"
+            className="p-5 bg-white dark:bg-[#202020] rounded-xl border border-[#1F232914] dark:border-[#373737] shadow-xs flex flex-col justify-between"
           >
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#828282] dark:text-[#87a0bf]">
+              <span className="text-xs font-semibold text-[#828282] dark:text-[#9b9b9b]">
                 {card.title}
               </span>
               <div className={`p-2 rounded-lg ${card.color}`}>
@@ -66,10 +66,10 @@ export function AdminStatsCards({ stats }: AdminStatsCardsProps) {
               </div>
             </div>
             <div className="mt-4">
-              <h3 className="text-2xl font-bold text-[#333333] dark:text-[#e2e9f2] tracking-tight">
+              <h3 className="text-2xl font-bold text-[#333333] dark:text-[#e9e9e7] tracking-tight">
                 {card.value}
               </h3>
-              <p className="text-[11px] text-[#828282] dark:text-[#87a0bf] mt-1">
+              <p className="text-[11px] text-[#828282] dark:text-[#9b9b9b] mt-1">
                 {card.sub}
               </p>
             </div>

@@ -29,7 +29,7 @@ export default function AdminSsoPage() {
       <main className="flex-1 overflow-y-auto p-6">
         {isLoading ? (
           <div className="flex items-center justify-center py-20">
-            <Spinner className="w-8 h-8 text-[#00bcf0]" />
+            <Spinner className="w-8 h-8 text-[#144ac7]" />
           </div>
         ) : (
           <AdminSsoPanel initialProviders={providers} />
