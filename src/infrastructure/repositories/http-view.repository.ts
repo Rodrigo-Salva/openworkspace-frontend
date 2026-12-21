@@ -71,6 +71,12 @@ export class HttpViewRepository implements IViewRepository {
     return this.mapViews(list || []);
   }
 
+  async permanentlyDelete(workspaceId: string, viewIds: string[]): Promise<void> {
+    await apiClient.post(`/api/workspace/${workspaceId}/trash/delete-permanent`, {
+      view_ids: viewIds,
+    });
+  }
+
   async getFavorites(workspaceId: string): Promise<View[]> {
     const list: any = await apiClient.get(`/api/workspace/${workspaceId}/favorite`);
     return this.mapViews(list || []);

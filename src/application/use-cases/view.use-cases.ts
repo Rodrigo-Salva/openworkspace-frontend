@@ -39,6 +39,10 @@ export class ViewUseCases {
     return this.viewRepo.getTrash(workspaceId);
   }
 
+  async permanentlyDelete(workspaceId: string, viewIds: string[]) {
+    return this.viewRepo.permanentlyDelete(workspaceId, viewIds);
+  }
+
   async getFavorites(workspaceId: string) {
     return this.viewRepo.getFavorites(workspaceId);
   }

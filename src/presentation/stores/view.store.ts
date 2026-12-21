@@ -22,6 +22,7 @@ interface ViewState {
   moveToTrash: (workspaceId: string, viewId: string) => Promise<void>;
   restoreFromTrash: (workspaceId: string, viewId: string) => Promise<void>;
   loadTrash: (workspaceId: string) => Promise<View[]>;
+  permanentlyDelete: (workspaceId: string, viewIds: string[]) => Promise<void>;
 }
 
 export const useViewStore = create<ViewState>((set, get) => ({
@@ -102,5 +103,10 @@ export const useViewStore = create<ViewState>((set, get) => ({
     const trashList = await container.view.getTrash(workspaceId);
     set({ trash: trashList });
     return trashList;
+  },
+
+  permanentlyDelete: async (workspaceId, viewIds) => {
+    await container.view.permanentlyDelete(workspaceId, viewIds);
+    await get().loadTrash(workspaceId);
   },
 }));

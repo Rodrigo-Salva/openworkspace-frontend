@@ -24,5 +24,6 @@ export interface IViewRepository {
   moveToTrash(workspaceId: string, viewId: string): Promise<void>;
   restoreFromTrash(workspaceId: string, viewId: string): Promise<void>;
   getTrash(workspaceId: string): Promise<View[]>;
+  permanentlyDelete(workspaceId: string, viewIds: string[]): Promise<void>;
   getFavorites(workspaceId: string): Promise<View[]>;
 }
