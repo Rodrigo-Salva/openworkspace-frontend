@@ -46,4 +46,16 @@ export class WorkspaceUseCases {
   async importFile(workspaceId: string, fileName: string, fileType: 'markdown' | 'csv', content: string) {
     return this.workspaceRepo.importFile(workspaceId, fileName, fileType, content);
   }
+
+  async notifyAssignee(workspaceId: string, email: string, taskTitle: string, viewName: string) {
+    return this.workspaceRepo.notifyAssignee(workspaceId, email, taskTitle, viewName);
+  }
+
+  async getMyTasks() {
+    return this.workspaceRepo.getMyTasks();
+  }
+
+  async updateMyTaskStatus(viewId: string, itemId: string, value: string) {
+    return this.workspaceRepo.updateMyTaskStatus(viewId, itemId, value);
+  }
 }

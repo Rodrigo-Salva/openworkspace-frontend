@@ -19,8 +19,9 @@ export default function DashboardLayout({
 }) {
   const router = useRouter();
   const { isAuthenticated, isLoading, initialize } = useAuthStore();
-  const { loadWorkspaces, activeWorkspace } = useWorkspaceStore();
+  const { workspaces, loadWorkspaces, activeWorkspace } = useWorkspaceStore();
   const { loadFolderTree } = useViewStore();
+  const [workspacesChecked, setWorkspacesChecked] = React.useState(false);
 
   useEffect(() => {
     initialize();
@@ -34,9 +35,20 @@ export default function DashboardLayout({
 
   useEffect(() => {
     if (isAuthenticated) {
-      loadWorkspaces();
+      loadWorkspaces().finally(() => setWorkspacesChecked(true));
     }
   }, [isAuthenticated, loadWorkspaces]);
+
+  // Un usuario "Invitado" (roleId 4) en todos sus workspaces no tiene acceso a la
+  // navegación normal: solo puede ver y marcar sus tareas asignadas.
+  const isPureGuest =
+    workspacesChecked && workspaces.length > 0 && workspaces.every((w) => w.roleId === 4);
+
+  useEffect(() => {
+    if (isPureGuest) {
+      router.replace('/my-tasks');
+    }
+  }, [isPureGuest, router]);
 
   useEffect(() => {
     if (activeWorkspace) {
@@ -44,23 +56,23 @@ export default function DashboardLayout({
     }
   }, [activeWorkspace, loadFolderTree]);
 
-  if (isLoading || !isAuthenticated) {
+  if (isLoading || !isAuthenticated || !workspacesChecked || isPureGuest) {
     return (
-      <div className="h-screen w-full flex items-center justify-center bg-[#F7F8FC] dark:bg-[#1a202c]">
-        <Spinner className="w-8 h-8 text-[#00bcf0]" />
+      <div className="h-screen w-full flex items-center justify-center bg-[#F7F8FC] dark:bg-[#191919]">
+        <Spinner className="w-8 h-8 text-[#144ac7]" />
       </div>
     );
   }
 
   return (
-    <div className="flex h-screen w-full bg-[var(--bg-body,#ffffff)] dark:bg-[#1a202c] overflow-hidden">
+    <div className="flex h-screen w-full bg-[var(--bg-body,#ffffff)] dark:bg-[#191919] overflow-hidden">
       {/* Sidebar */}
       <Sidebar />
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col h-screen min-w-0 overflow-hidden">
         <Header />
-        <main className="flex-1 overflow-y-auto bg-[var(--bg-body,#ffffff)] dark:bg-[#1a202c]">
+        <main className="flex-1 overflow-y-auto bg-[var(--bg-body,#ffffff)] dark:bg-[#191919]">
           {children}
         </main>
       </div>

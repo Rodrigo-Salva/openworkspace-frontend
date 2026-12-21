@@ -1,4 +1,4 @@
-import { Workspace, WorkspaceInvite, WorkspaceMember } from '@/domain/entities/workspace.entity';
+import { Workspace, WorkspaceInvite, WorkspaceMember, MyTask } from '@/domain/entities/workspace.entity';
 import { IWorkspaceRepository } from '@/domain/repositories/workspace.repository';
 import { apiClient } from '../http/api-client';
 
@@ -12,6 +12,7 @@ export class HttpWorkspaceRepository implements IWorkspaceRepository {
       ownerUid: String(w.owner_uid || w.ownerUid || ''),
       memberCount: w.member_count ?? 1,
       createdAt: w.created_at || w.createdAt,
+      roleId: w.role_id ?? w.roleId,
     }));
   }
 
@@ -26,6 +27,7 @@ export class HttpWorkspaceRepository implements IWorkspaceRepository {
       ownerUid: String(w.owner_uid || w.ownerUid || ''),
       memberCount: 1,
       createdAt: w.created_at || w.createdAt,
+      roleId: w.role_id ?? w.roleId ?? 1,
     };
   }
 
@@ -108,5 +110,53 @@ export class HttpWorkspaceRepository implements IWorkspaceRepository {
       content,
     });
     return { viewId: data.view_id, layout: data.layout, name: data.name };
+  }
+
+  async notifyAssignee(
+    workspaceId: string,
+    email: string,
+    taskTitle: string,
+    viewName: string,
+  ): Promise<{ sent: boolean }> {
+    const data: any = await apiClient.post(`/api/workspace/${workspaceId}/notify-assignee`, {
+      email,
+      taskTitle,
+      viewName,
+    });
+    return { sent: !!data.sent };
+  }
+
+  async getMyTasks(): Promise<MyTask[]> {
+    const list: any = await apiClient.get('/api/user/my-tasks');
+    return (list || []).map((t: any) => ({
+      workspaceId: t.workspaceId,
+      workspaceName: t.workspaceName,
+      viewId: t.viewId,
+      viewName: t.viewName,
+      layout: t.layout,
+      itemId: t.itemId,
+      title: t.title,
+      statusValue: t.statusValue,
+      dueDate: t.dueDate,
+      tag: t.tag,
+      description: t.description,
+    }));
+  }
+
+  async updateMyTaskStatus(viewId: string, itemId: string, value: string): Promise<MyTask> {
+    const t: any = await apiClient.patch(`/api/user/my-tasks/${viewId}/${itemId}`, { value });
+    return {
+      workspaceId: t.workspaceId,
+      workspaceName: t.workspaceName,
+      viewId: t.viewId,
+      viewName: t.viewName,
+      layout: t.layout,
+      itemId: t.itemId,
+      title: t.title,
+      statusValue: t.statusValue,
+      dueDate: t.dueDate,
+      tag: t.tag,
+      description: t.description,
+    };
   }
 }

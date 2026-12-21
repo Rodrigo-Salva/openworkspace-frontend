@@ -6,6 +6,21 @@ export interface Workspace {
   memberCount?: number;
   icon?: string;
   createdAt?: string;
+  roleId?: number; // 1: Owner, 2: Admin, 3: Member, 4: Guest
+}
+
+export interface MyTask {
+  workspaceId: string;
+  workspaceName: string;
+  viewId: string;
+  viewName: string;
+  layout: number; // 1: Grid, 2: Board/Kanban
+  itemId: string;
+  title: string;
+  statusValue: string;
+  dueDate?: string;
+  tag?: string;
+  description?: string;
 }
 
 export interface WorkspaceMember {

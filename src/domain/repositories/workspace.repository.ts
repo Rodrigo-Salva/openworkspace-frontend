@@ -1,4 +1,4 @@
-import { Workspace, WorkspaceInvite, WorkspaceMember } from '../entities/workspace.entity';
+import { Workspace, WorkspaceInvite, WorkspaceMember, MyTask } from '../entities/workspace.entity';
 
 export interface IWorkspaceRepository {
   listWorkspaces(): Promise<Workspace[]>;
@@ -24,4 +24,12 @@ export interface IWorkspaceRepository {
     fileType: 'markdown' | 'csv',
     content: string,
   ): Promise<{ viewId: string; layout: 'document' | 'grid'; name: string }>;
+  notifyAssignee(
+    workspaceId: string,
+    email: string,
+    taskTitle: string,
+    viewName: string,
+  ): Promise<{ sent: boolean }>;
+  getMyTasks(): Promise<MyTask[]>;
+  updateMyTaskStatus(viewId: string, itemId: string, value: string): Promise<MyTask>;
 }
