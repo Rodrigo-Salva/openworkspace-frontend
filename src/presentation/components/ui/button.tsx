@@ -1,5 +1,6 @@
 import React from 'react';
 import clsx from 'clsx';
+import { twMerge } from 'tailwind-merge';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary' | 'ghost' | 'danger' | 'outline';
@@ -24,14 +25,14 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       'inline-flex items-center justify-center font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:opacity-50 disabled:pointer-events-none select-none';
 
     const variants = {
-      primary: 'bg-[#00bcf0] text-white hover:bg-[#009fd1] active:bg-[#0079a5] focus:ring-[#00bcf0] shadow-sm',
+      primary: 'bg-[#144ac7] text-white hover:bg-[#113fa9] active:bg-[#0e3287] focus:ring-[#144ac7] shadow-sm',
       secondary:
-        'bg-[#F7F8FC] text-[#333333] hover:bg-[#ebf0f7] dark:bg-[#232b38] dark:text-[#e2e9f2] dark:hover:bg-[#2b394c] border border-[var(--line-border,#e0e0e0)]',
+        'bg-[#F7F8FC] text-[#333333] hover:bg-[#ebf0f7] dark:bg-[#202020] dark:text-[#e9e9e7] dark:hover:bg-[#2f2f2f] border border-[var(--line-border,#e0e0e0)]',
       ghost:
-        'text-[#333333] hover:bg-[#1F23290F] dark:text-[#e2e9f2] dark:hover:bg-[#2b394c] focus:ring-[#00bcf0]',
+        'text-[#333333] hover:bg-[#1F23290F] dark:text-[#e9e9e7] dark:hover:bg-[#2f2f2f] focus:ring-[#144ac7]',
       danger: 'bg-[#fb006d] text-white hover:bg-[#ff4f8a] focus:ring-[#fb006d] shadow-sm',
       outline:
-        'border border-[var(--line-border,#bdbdbd)] text-[#333333] hover:bg-[#F7F8FC] dark:border-[#59647a] dark:text-[#e2e9f2] dark:hover:bg-[#2b394c]',
+        'border border-[var(--line-border,#bdbdbd)] text-[#333333] hover:bg-[#F7F8FC] dark:border-[#4d4d4d] dark:text-[#e9e9e7] dark:hover:bg-[#2f2f2f]',
     };
 
     const sizes = {
@@ -45,7 +46,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       <button
         ref={ref}
         disabled={disabled || isLoading}
-        className={clsx(baseStyles, variants[variant], sizes[size], className)}
+        className={twMerge(clsx(baseStyles, variants[variant], sizes[size]), className)}
         {...props}
       >
         {isLoading && (

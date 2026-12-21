@@ -22,10 +22,10 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           id={id}
           ref={ref}
           className={clsx(
-            'w-full px-3.5 py-2 text-sm bg-white dark:bg-[#1a202c] border rounded-lg transition-colors placeholder:text-[var(--text-placeholder,#b5bbd3)] text-[var(--text-primary,#21232a)] dark:text-[#e2e9f2] focus:outline-none focus:ring-2 focus:ring-[#00bcf0] focus:border-[#00bcf0]',
+            'w-full px-3.5 py-2 text-sm bg-white dark:bg-[#191919] border rounded-lg transition-colors placeholder:text-[var(--text-placeholder,#b5bbd3)] text-[var(--text-primary,#21232a)] dark:text-[#e9e9e7] focus:outline-none focus:ring-2 focus:ring-[#144ac7] focus:border-[#144ac7]',
             error
               ? 'border-[#fb006d] focus:ring-[#fb006d]'
-              : 'border-[var(--line-border,#bdbdbd)] dark:border-[#59647a]',
+              : 'border-[var(--line-border,#bdbdbd)] dark:border-[#4d4d4d]',
             className,
           )}
           {...props}
