@@ -3,13 +3,13 @@ import './globals.css';
 import { Toaster } from 'sonner';
 
 export const metadata: Metadata = {
-  title: 'OpenWorkspace - Tu espacio de trabajo colaborativo',
+  title: 'WorkSabero - Tu espacio de trabajo colaborativo',
   description:
     'Alternativa open-source a Notion construida con Next.js, Clean Architecture y backend en NestJS.',
   icons: {
-    icon: '/openworkspace.ico',
-    shortcut: '/openworkspace.ico',
-    apple: '/openworkspace.svg',
+    icon: '/worksabero.ico',
+    shortcut: '/worksabero.ico',
+    apple: '/worksabero-icon.png',
   },
 };
 
@@ -20,7 +20,15 @@ export default function RootLayout({
 }) {
   return (
     <html lang="es" className="h-full">
-      <body className="h-full bg-[var(--bg-body,#ffffff)] dark:bg-[#1a202c] text-[#21232a] dark:text-[#e4e8f5] font-sans antialiased">
+      <head>
+        {/* Runs before hydration so a saved theme survives reload/login/logout without a flash of the other mode. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='dark'){document.documentElement.classList.add('dark');document.documentElement.setAttribute('data-dark-mode','true');}else if(t==='light'){document.documentElement.classList.remove('dark');document.documentElement.removeAttribute('data-dark-mode');}}catch(e){}})();`,
+          }}
+        />
+      </head>
+      <body className="h-full bg-[var(--bg-body,#ffffff)] dark:bg-[#191919] text-[#21232a] dark:text-[#e9e9e7] font-sans antialiased">
         {children}
         <Toaster position="bottom-right" richColors />
       </body>
