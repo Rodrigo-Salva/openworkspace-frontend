@@ -39,47 +39,10 @@ export interface RowItem {
   notes?: string;
 }
 
-const DEFAULT_ROWS: RowItem[] = [
-  {
-    id: 'r1',
-    name: 'Reescribir frontend con Next.js y Clean Architecture',
-    status: 'En progreso',
-    assignee: 'Rodrigo',
-    tag: 'Frontend',
-    date: '2026-10-12',
-    notes: 'Arquitectura modular con DDD, stores en Zustand y desacoplamiento de API.',
-  },
-  {
-    id: 'r2',
-    name: 'Desarrollar backend de OpenWorkspace Cloud en NestJS',
-    status: 'Completado',
-    assignee: 'Rodrigo',
-    tag: 'Backend',
-    date: '2026-10-12',
-    notes: 'Microservicios con autenticación JWT GoTrue y WebSockets para CRDT.',
-  },
-  {
-    id: 'r3',
-    name: 'Indexador vectorial pgvector en segundo plano',
-    status: 'Completado',
-    assignee: 'AI Worker',
-    tag: 'pgvector',
-    date: '2026-10-12',
-    notes: 'Generación de embeddings automáticos para búsqueda semántica en documentos.',
-  },
-  {
-    id: 'r4',
-    name: 'Configurar persistencia colaborativa con Yjs',
-    status: 'Completado',
-    assignee: 'Infra',
-    tag: 'Infra',
-    date: '2026-10-12',
-    notes: 'Integración en af_collab PostgreSQL para almacenar deltas binarios de Yjs.',
-  },
-];
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function GridTable({ view, workspaceId }: GridTableProps) {
-  const [rows, setRows] = useState<RowItem[]>(DEFAULT_ROWS);
+  const [rows, setRows] = useState<RowItem[]>([]);
   const [newRowName, setNewRowName] = useState('');
   const [saveStatus, setSaveStatus] = useState<'synced' | 'saving' | 'error'>('synced');
 
@@ -178,22 +141,12 @@ export function GridTable({ view, workspaceId }: GridTableProps) {
           }
         }
 
-        // Si es una tabla nueva sin filas guardadas, inicializar y persistir
-        const ymap = ydoc.getMap('meta');
-        ymap.set('rows', JSON.stringify(DEFAULT_ROWS));
-        const update = Y.encodeStateAsUpdate(ydoc);
-        container.collab
-          .sendUpdate({
-            objectId: view.viewId,
-            workspaceId,
-            docState: Array.from(update),
-          })
-          .catch(() => {});
-        setRows(DEFAULT_ROWS);
+        // Tabla nueva sin filas guardadas: empieza vacía, sin filas de ejemplo
+        setRows([]);
         setSaveStatus('synced');
       })
       .catch(() => {
-        setRows(DEFAULT_ROWS);
+        setRows([]);
       });
 
     // Suscripción WebSocket en vivo
@@ -239,8 +192,8 @@ export function GridTable({ view, workspaceId }: GridTableProps) {
       id: String(Date.now()),
       name: newRowName.trim(),
       status: 'Pendiente',
-      assignee: 'Rodrigo',
-      tag: 'General',
+      assignee: '',
+      tag: '',
       date: new Date().toISOString().split('T')[0],
       notes: '',
     };
@@ -296,6 +249,18 @@ export function GridTable({ view, workspaceId }: GridTableProps) {
     setRowFormData({});
   };
 
+  const notifyAssigneeIfChanged = async (newAssignee: string, previousAssignee: string, title: string) => {
+    const email = newAssignee.trim();
+    if (!email || email.toLowerCase() === previousAssignee.trim().toLowerCase()) return;
+    if (!EMAIL_RE.test(email)) return;
+    try {
+      await container.workspace.notifyAssignee(workspaceId, email, title, view.name || 'Tabla Grid');
+      toast.success(`Se avisó por correo a ${email}`);
+    } catch {
+      // No bloquea el guardado si falla el envío del correo de aviso
+    }
+  };
+
   const handleSaveRowModal = () => {
     if (!selectedRow) return;
     if (!rowFormData.name || !rowFormData.name.trim()) {
@@ -316,6 +281,7 @@ export function GridTable({ view, workspaceId }: GridTableProps) {
     const updated = rows.map((r) => (r.id === selectedRow.id ? updatedRow : r));
     setRows(updated);
     syncRowsToYjs(updated);
+    notifyAssigneeIfChanged(updatedRow.assignee, selectedRow.assignee, updatedRow.name);
     setSelectedRow(null);
     setRowFormData({});
     toast.success('Fila guardada exitosamente');
@@ -391,34 +357,34 @@ export function GridTable({ view, workspaceId }: GridTableProps) {
       </div>
 
       {/* Grid Container */}
-      <div className="flex-1 overflow-auto rounded-xl border border-[#1F232918] dark:border-[#384967] bg-white dark:bg-[#1a202c] shadow-sm">
+      <div className="flex-1 overflow-auto rounded-xl border border-[#1F232918] dark:border-[#373737] bg-white dark:bg-[#191919] shadow-sm">
         <table className="w-full text-left text-xs border-collapse">
           <thead>
-            <tr className="bg-[#F7F8FC] dark:bg-[#232b38] border-b border-[#1F232918] dark:border-[#384967] text-[#828282] font-semibold select-none">
+            <tr className="bg-[#F7F8FC] dark:bg-[#202020] border-b border-[#1F232918] dark:border-[#373737] text-[#828282] font-semibold select-none">
               <th className="py-2.5 px-3 w-10 text-center text-gray-400">#</th>
-              <th className="py-2.5 px-4 font-semibold text-[#333333] dark:text-[#e2e9f2]">
+              <th className="py-2.5 px-4 font-semibold text-[#333333] dark:text-[#e9e9e7]">
                 Nombre de la tarea
               </th>
-              <th className="py-2.5 px-4 font-semibold text-[#333333] dark:text-[#e2e9f2] w-36">
+              <th className="py-2.5 px-4 font-semibold text-[#333333] dark:text-[#e9e9e7] w-36">
                 Estado
               </th>
-              <th className="py-2.5 px-4 font-semibold text-[#333333] dark:text-[#e2e9f2] w-32">
+              <th className="py-2.5 px-4 font-semibold text-[#333333] dark:text-[#e9e9e7] w-32">
                 Responsable
               </th>
-              <th className="py-2.5 px-4 font-semibold text-[#333333] dark:text-[#e2e9f2] w-28">
+              <th className="py-2.5 px-4 font-semibold text-[#333333] dark:text-[#e9e9e7] w-28">
                 Etiqueta
               </th>
-              <th className="py-2.5 px-4 font-semibold text-[#333333] dark:text-[#e2e9f2] w-32">
+              <th className="py-2.5 px-4 font-semibold text-[#333333] dark:text-[#e9e9e7] w-32">
                 Fecha
               </th>
               <th className="py-2.5 px-3 w-16 text-center">Acciones</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#1F232910] dark:divide-[#384967]">
+          <tbody className="divide-y divide-[#1F232910] dark:divide-[#373737]">
             {rows.map((row, idx) => (
               <tr
                 key={row.id}
-                className="hover:bg-[#1F232906] dark:hover:bg-[#2b394c]/50 transition-colors group"
+                className="hover:bg-[#1F232906] dark:hover:bg-[#2f2f2f]/50 transition-colors group"
               >
                 <td className="py-2 px-3 text-center text-gray-400 text-[11px] font-mono">
                   {idx + 1}
@@ -428,7 +394,7 @@ export function GridTable({ view, workspaceId }: GridTableProps) {
                     type="text"
                     value={row.name}
                     onChange={(e) => handleUpdateCell(row.id, 'name', e.target.value)}
-                    className="w-full bg-transparent border-none outline-none text-[#333333] dark:text-[#e2e9f2] font-medium focus:ring-1 focus:ring-[#00bcf0] rounded px-1.5 py-0.5"
+                    className="w-full bg-transparent border-none outline-none text-[#333333] dark:text-[#e9e9e7] font-medium focus:ring-1 focus:ring-[#144ac7] rounded px-1.5 py-0.5"
                   />
                 </td>
                 <td className="py-2 px-4">
@@ -449,7 +415,7 @@ export function GridTable({ view, workspaceId }: GridTableProps) {
                         row.status === 'Completado'
                           ? '#059669'
                           : row.status === 'En progreso'
-                          ? '#0092d6'
+                          ? '#113fa9'
                           : row.status === 'En revisión'
                           ? '#d97706'
                           : '#6b7280',
@@ -463,10 +429,11 @@ export function GridTable({ view, workspaceId }: GridTableProps) {
                 </td>
                 <td className="py-2 px-4">
                   <input
-                    type="text"
+                    type="email"
                     value={row.assignee}
+                    placeholder="correo@ejemplo.com"
                     onChange={(e) => handleUpdateCell(row.id, 'assignee', e.target.value)}
-                    className="w-full bg-transparent border-none outline-none text-[#333333] dark:text-[#e2e9f2] focus:ring-1 focus:ring-[#00bcf0] rounded px-1.5 py-0.5"
+                    className="w-full bg-transparent border-none outline-none text-[#333333] dark:text-[#e9e9e7] focus:ring-1 focus:ring-[#144ac7] rounded px-1.5 py-0.5"
                   />
                 </td>
                 <td className="py-2 px-4">
@@ -474,7 +441,7 @@ export function GridTable({ view, workspaceId }: GridTableProps) {
                     type="text"
                     value={row.tag}
                     onChange={(e) => handleUpdateCell(row.id, 'tag', e.target.value)}
-                    className="bg-[#e0f8ff] text-[#0092d6] dark:bg-[#005174]/40 dark:text-[#52d1f4] px-2 py-0.5 rounded font-mono text-[11px] border-none outline-none w-24 focus:ring-1 focus:ring-[#00bcf0]"
+                    className="bg-[#e0e7f8] text-[#113fa9] dark:bg-[#0a2667]/40 dark:text-[#5179d6] px-2 py-0.5 rounded font-mono text-[11px] border-none outline-none w-24 focus:ring-1 focus:ring-[#144ac7]"
                   />
                 </td>
                 <td className="py-2 px-4 text-gray-500 font-mono text-[11px]">
@@ -482,14 +449,14 @@ export function GridTable({ view, workspaceId }: GridTableProps) {
                     type="date"
                     value={row.date}
                     onChange={(e) => handleUpdateCell(row.id, 'date', e.target.value)}
-                    className="bg-transparent border-none outline-none text-gray-500 font-mono text-[11px] focus:ring-1 focus:ring-[#00bcf0] rounded px-1"
+                    className="bg-transparent border-none outline-none text-gray-500 font-mono text-[11px] focus:ring-1 focus:ring-[#144ac7] rounded px-1"
                   />
                 </td>
                 <td className="py-2 px-3 text-center">
                   <div className="flex items-center justify-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                     <button
                       onClick={() => handleOpenRowModal(row)}
-                      className="p-1 text-gray-400 hover:text-[#0092d6] dark:hover:text-[#52d1f4] rounded hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                      className="p-1 text-gray-400 hover:text-[#113fa9] dark:hover:text-[#5179d6] rounded hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
                       title="Abrir detalles de la fila"
                     >
                       <Maximize2 className="w-3.5 h-3.5" />
@@ -563,7 +530,7 @@ export function GridTable({ view, workspaceId }: GridTableProps) {
                     status: e.target.value as RowItem['status'],
                   })
                 }
-                className="w-full text-xs font-medium px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#1a202c] text-gray-900 dark:text-gray-100 outline-none focus:ring-2 focus:ring-[#00bcf0]"
+                className="w-full text-xs font-medium px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#191919] text-gray-900 dark:text-gray-100 outline-none focus:ring-2 focus:ring-[#144ac7]"
               >
                 <option value="Pendiente">Pendiente</option>
                 <option value="En progreso">En progreso</option>
@@ -580,7 +547,7 @@ export function GridTable({ view, workspaceId }: GridTableProps) {
                 type="date"
                 value={rowFormData.date || ''}
                 onChange={(e) => setRowFormData({ ...rowFormData, date: e.target.value })}
-                className="w-full text-xs font-medium px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#1a202c] text-gray-900 dark:text-gray-100 outline-none focus:ring-2 focus:ring-[#00bcf0]"
+                className="w-full text-xs font-medium px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#191919] text-gray-900 dark:text-gray-100 outline-none focus:ring-2 focus:ring-[#144ac7]"
               />
             </div>
           </div>
@@ -592,9 +559,10 @@ export function GridTable({ view, workspaceId }: GridTableProps) {
               </label>
               <Input
                 id="edit-row-assignee"
+                type="email"
                 value={rowFormData.assignee || ''}
                 onChange={(e) => setRowFormData({ ...rowFormData, assignee: e.target.value })}
-                placeholder="Ej: Rodrigo"
+                placeholder="correo@ejemplo.com"
               />
             </div>
 
@@ -620,7 +588,7 @@ export function GridTable({ view, workspaceId }: GridTableProps) {
               value={rowFormData.notes || ''}
               onChange={(e) => setRowFormData({ ...rowFormData, notes: e.target.value })}
               placeholder="Añade notas complementarias para esta fila..."
-              className="w-full text-xs font-normal p-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#1a202c] text-gray-900 dark:text-gray-100 outline-none focus:ring-2 focus:ring-[#00bcf0] resize-y"
+              className="w-full text-xs font-normal p-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#191919] text-gray-900 dark:text-gray-100 outline-none focus:ring-2 focus:ring-[#144ac7] resize-y"
             />
           </div>
 

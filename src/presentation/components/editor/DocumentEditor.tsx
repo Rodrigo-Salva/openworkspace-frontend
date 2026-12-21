@@ -157,28 +157,8 @@ export function DocumentEditor({ view, workspaceId }: DocumentEditorProps) {
           }
         }
 
-        // Si es un documento nuevo sin bloques guardados, inicializar y persistir
-        const initialBlocks: BlockItem[] = [
-          { id: '1', type: 'h1', content: view.name || 'Título de la página' },
-          {
-            id: '2',
-            type: 'p',
-            content:
-              '¡Bienvenido a OpenWorkspace! Esta página está sincronizada en tiempo real con el backend en NestJS y PostgreSQL.',
-          },
-          {
-            id: '3',
-            type: 'todo',
-            content: 'Probar sincronización colaborativa CRDT con Yjs',
-            checked: false,
-          },
-          {
-            id: '4',
-            type: 'quote',
-            content:
-              'OpenWorkspace te da el control total sobre tus datos, documentos y notas con máxima privacidad.',
-          },
-        ];
+        // Documento nuevo sin bloques guardados: empieza en blanco, sin contenido de ejemplo
+        const initialBlocks: BlockItem[] = [{ id: '1', type: 'p', content: '' }];
         setBlocks(initialBlocks);
         latestBlocksRef.current = initialBlocks;
         const ymap = ydoc.getMap('meta');
@@ -423,7 +403,7 @@ export function DocumentEditor({ view, workspaceId }: DocumentEditorProps) {
                   type="checkbox"
                   checked={block.checked}
                   onChange={() => handleToggleTodo(block.id)}
-                  className="mt-1 h-4 w-4 rounded border-gray-300 text-[#00bcf0] accent-[#00bcf0] focus:ring-[#00bcf0] cursor-pointer"
+                  className="mt-1 h-4 w-4 rounded border-gray-300 text-[#144ac7] accent-[#144ac7] focus:ring-[#144ac7] cursor-pointer"
                 />
                 <input
                   type="text"
@@ -440,7 +420,7 @@ export function DocumentEditor({ view, workspaceId }: DocumentEditorProps) {
             );
           } else if (block.type === 'quote') {
             blockContent = (
-              <div className="border-l-4 border-[#00bcf0] pl-4 py-1.5 my-1 bg-[#e0f8ff]/30 dark:bg-[#005174]/20 rounded-r-lg flex-1">
+              <div className="border-l-4 border-[#144ac7] pl-4 py-1.5 my-1 bg-[#e0e7f8]/30 dark:bg-[#0a2667]/20 rounded-r-lg flex-1">
                 <textarea
                   value={block.content}
                   onChange={(e) => handleBlockChange(block.id, e.target.value)}
@@ -452,13 +432,13 @@ export function DocumentEditor({ view, workspaceId }: DocumentEditorProps) {
             );
           } else if (block.type === 'code') {
             blockContent = (
-              <div className="bg-[#1a202c] dark:bg-[#0f111c] text-gray-100 p-4 rounded-xl font-mono text-xs my-2 border border-[#384967] flex-1">
+              <div className="bg-[#191919] dark:bg-[#161616] text-gray-100 p-4 rounded-xl font-mono text-xs my-2 border border-[#373737] flex-1">
                 <textarea
                   value={block.content}
                   onChange={(e) => handleBlockChange(block.id, e.target.value)}
                   placeholder="// Escribe código aquí..."
                   rows={3}
-                  className="w-full bg-transparent border-none outline-none resize-none text-[#52d1f4]"
+                  className="w-full bg-transparent border-none outline-none resize-none text-[#5179d6]"
                 />
               </div>
             );
@@ -494,7 +474,7 @@ export function DocumentEditor({ view, workspaceId }: DocumentEditorProps) {
       <div className="pt-6">
         <button
           onClick={() => handleAddBlock(blocks[blocks.length - 1]?.id || '1', 'p')}
-          className="text-xs text-gray-400 hover:text-[#0092d6] transition-colors flex items-center gap-1.5 py-2 font-medium"
+          className="text-xs text-gray-400 hover:text-[#113fa9] transition-colors flex items-center gap-1.5 py-2 font-medium"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>Añadir nuevo bloque de texto</span>

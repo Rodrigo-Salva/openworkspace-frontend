@@ -41,51 +41,10 @@ export interface CardItem {
   dueDate?: string;
 }
 
-const DEFAULT_CARDS: CardItem[] = [
-  {
-    id: 'c1',
-    title: 'Configurar base de datos PostgreSQL con pgvector',
-    description: 'Instalar extensión pgvector en PostgreSQL 16 y crear tablas de embeddings para búsqueda semántica.',
-    columnId: 'done',
-    priority: 'high',
-    assignee: 'Rodrigo',
-    tag: 'Backend',
-    dueDate: '2026-11-10',
-  },
-  {
-    id: 'c2',
-    title: 'Implementar Clean Architecture en Next.js',
-    description: 'Separar capas de Dominio, Infraestructura y Presentación con inyección de dependencias.',
-    columnId: 'in_progress',
-    priority: 'high',
-    assignee: 'Rodrigo',
-    tag: 'Frontend',
-    dueDate: '2026-11-12',
-  },
-  {
-    id: 'c3',
-    title: 'Conectar sincronización en tiempo real WebSocket',
-    description: 'Implementar gateway WebSocket en NestJS con protocolo Yjs para colaboración en vivo sin recargas.',
-    columnId: 'todo',
-    priority: 'medium',
-    assignee: 'Equipo',
-    tag: 'Collab',
-    dueDate: '2026-11-15',
-  },
-  {
-    id: 'c4',
-    title: 'Probar persistencia colaborativa con Yjs',
-    description: 'Verificar que las notas, tarjetas y tablas guarden su estado en la tabla af_collab.',
-    columnId: 'todo',
-    priority: 'low',
-    assignee: 'QA',
-    tag: 'Testing',
-    dueDate: '2026-11-18',
-  },
-];
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function KanbanBoard({ view, workspaceId }: KanbanBoardProps) {
-  const [cards, setCards] = useState<CardItem[]>(DEFAULT_CARDS);
+  const [cards, setCards] = useState<CardItem[]>([]);
   const [saveStatus, setSaveStatus] = useState<'synced' | 'saving' | 'error'>('synced');
 
   // Estado para creación rápida de tarjeta en columna
@@ -192,22 +151,12 @@ export function KanbanBoard({ view, workspaceId }: KanbanBoardProps) {
           }
         }
 
-        // Si es un tablero nuevo sin tarjetas guardadas, inicializar y persistir
-        const ymap = ydoc.getMap('meta');
-        ymap.set('cards', JSON.stringify(DEFAULT_CARDS));
-        const update = Y.encodeStateAsUpdate(ydoc);
-        container.collab
-          .sendUpdate({
-            objectId: view.viewId,
-            workspaceId,
-            docState: Array.from(update),
-          })
-          .catch(() => {});
-        setCards(DEFAULT_CARDS);
+        // Tablero nuevo sin tarjetas guardadas: empieza vacío, sin tarjetas de ejemplo
+        setCards([]);
         setSaveStatus('synced');
       })
       .catch(() => {
-        setCards(DEFAULT_CARDS);
+        setCards([]);
       });
 
     // Suscripción WebSocket en vivo
@@ -249,13 +198,13 @@ export function KanbanBoard({ view, workspaceId }: KanbanBoardProps) {
     {
       id: 'todo' as const,
       name: 'Por hacer',
-      color: 'bg-gray-100 text-[#333333] dark:bg-[#2b394c] dark:text-[#e2e9f2]',
+      color: 'bg-gray-100 text-[#333333] dark:bg-[#2f2f2f] dark:text-[#e9e9e7]',
       icon: AlertCircle,
     },
     {
       id: 'in_progress' as const,
       name: 'En progreso',
-      color: 'bg-[#e0f8ff] text-[#0092d6] dark:bg-[#005174]/40 dark:text-[#52d1f4]',
+      color: 'bg-[#e0e7f8] text-[#113fa9] dark:bg-[#0a2667]/40 dark:text-[#5179d6]',
       icon: Clock,
     },
     {
@@ -345,6 +294,18 @@ export function KanbanBoard({ view, workspaceId }: KanbanBoardProps) {
     setEditFormData({});
   };
 
+  const notifyAssigneeIfChanged = async (newAssignee: string, previousAssignee: string, title: string) => {
+    const email = newAssignee.trim();
+    if (!email || email.toLowerCase() === previousAssignee.trim().toLowerCase()) return;
+    if (!EMAIL_RE.test(email)) return;
+    try {
+      await container.workspace.notifyAssignee(workspaceId, email, title, view.name || 'Tablero Kanban');
+      toast.success(`Se avisó por correo a ${email}`);
+    } catch {
+      // No bloquea el guardado si falla el envío del correo de aviso
+    }
+  };
+
   const handleSaveEditModal = () => {
     if (!selectedCard) return;
     if (!editFormData.title || !editFormData.title.trim()) {
@@ -366,6 +327,7 @@ export function KanbanBoard({ view, workspaceId }: KanbanBoardProps) {
     const updatedCards = cards.map((c) => (c.id === selectedCard.id ? updatedCard : c));
     setCards(updatedCards);
     syncCardsToYjs(updatedCards);
+    notifyAssigneeIfChanged(updatedCard.assignee || '', selectedCard.assignee || '', updatedCard.title);
     setSelectedCard(null);
     setEditFormData({});
     toast.success('Cambios guardados correctamente');
@@ -488,7 +450,7 @@ export function KanbanBoard({ view, workspaceId }: KanbanBoardProps) {
           return (
             <div
               key={col.id}
-              className="w-80 bg-[#F7F8FC] dark:bg-[#232b38] rounded-xl border border-[#1F232914] dark:border-[#384967] p-3 flex flex-col max-h-full shrink-0"
+              className="w-80 bg-[#F7F8FC] dark:bg-[#202020] rounded-xl border border-[#1F232914] dark:border-[#373737] p-3 flex flex-col max-h-full shrink-0"
             >
               {/* Column Header */}
               <div className="flex items-center justify-between mb-3 px-1">
@@ -511,7 +473,7 @@ export function KanbanBoard({ view, workspaceId }: KanbanBoardProps) {
                       setActiveColumnForNewCard(col.id);
                     }
                   }}
-                  className="p-1 rounded hover:bg-[#1F23290D] dark:hover:bg-[#2b394c] text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
+                  className="p-1 rounded hover:bg-[#1F23290D] dark:hover:bg-[#2f2f2f] text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
                   title="Añadir tarjeta a esta columna"
                 >
                   <Plus className="w-4 h-4" />
@@ -520,7 +482,7 @@ export function KanbanBoard({ view, workspaceId }: KanbanBoardProps) {
 
               {/* Add Card Form */}
               {activeColumnForNewCard === col.id && (
-                <div className="mb-3 bg-white dark:bg-[#1a202c] p-3 rounded-lg border border-[#00bcf0]/50 shadow-sm space-y-2.5">
+                <div className="mb-3 bg-white dark:bg-[#191919] p-3 rounded-lg border border-[#144ac7]/50 shadow-sm space-y-2.5">
                   <input
                     type="text"
                     value={newCardTitle}
@@ -545,7 +507,7 @@ export function KanbanBoard({ view, workspaceId }: KanbanBoardProps) {
                       <button
                         onClick={() => handleAddCard(col.id)}
                         disabled={!newCardTitle.trim()}
-                        className="px-2.5 py-1 text-[11px] bg-[#00bcf0] text-white rounded font-medium hover:bg-[#009fd1] disabled:opacity-50 transition-colors"
+                        className="px-2.5 py-1 text-[11px] bg-[#144ac7] text-white rounded font-medium hover:bg-[#113fa9] disabled:opacity-50 transition-colors"
                       >
                         Añadir
                       </button>
@@ -560,13 +522,13 @@ export function KanbanBoard({ view, workspaceId }: KanbanBoardProps) {
                   <div
                     key={card.id}
                     onClick={() => handleOpenEditModal(card)}
-                    className="bg-white dark:bg-[#1a202c] p-3 rounded-lg border border-[#1F232914] dark:border-[#384967] shadow-xs hover:shadow-md hover:border-[#00bcf0]/40 transition-all group cursor-pointer"
+                    className="bg-white dark:bg-[#191919] p-3 rounded-lg border border-[#1F232914] dark:border-[#373737] shadow-xs hover:shadow-md hover:border-[#144ac7]/40 transition-all group cursor-pointer"
                   >
                     {/* Tags & Priority Header */}
                     <div className="flex items-center justify-between gap-1 mb-1.5">
                       <div className="flex items-center gap-1.5 flex-wrap">
                         {card.tag && (
-                          <span className="text-[10px] px-1.5 py-0.5 rounded font-medium bg-[#e0f8ff] text-[#0092d6] dark:bg-[#005174]/40 dark:text-[#52d1f4]">
+                          <span className="text-[10px] px-1.5 py-0.5 rounded font-medium bg-[#e0e7f8] text-[#113fa9] dark:bg-[#0a2667]/40 dark:text-[#5179d6]">
                             {card.tag}
                           </span>
                         )}
@@ -589,7 +551,7 @@ export function KanbanBoard({ view, workspaceId }: KanbanBoardProps) {
                       <div className="opacity-0 group-hover:opacity-100 flex items-center gap-1 transition-opacity">
                         <button
                           onClick={(e) => handleStartInlineEdit(card, e)}
-                          className="p-1 text-gray-400 hover:text-[#0092d6] dark:hover:text-[#52d1f4] rounded hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                          className="p-1 text-gray-400 hover:text-[#113fa9] dark:hover:text-[#5179d6] rounded hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
                           title="Editar título rápidamente"
                         >
                           <Edit3 className="w-3 h-3" />
@@ -617,7 +579,7 @@ export function KanbanBoard({ view, workspaceId }: KanbanBoardProps) {
                             if (e.key === 'Escape') setInlineEditId(null);
                           }}
                           autoFocus
-                          className="w-full text-xs font-semibold px-2 py-1 bg-white dark:bg-[#232b38] border border-[#00bcf0] rounded outline-none text-gray-900 dark:text-gray-100 shadow-xs"
+                          className="w-full text-xs font-semibold px-2 py-1 bg-white dark:bg-[#202020] border border-[#144ac7] rounded outline-none text-gray-900 dark:text-gray-100 shadow-xs"
                         />
                       </div>
                     ) : (
@@ -685,7 +647,7 @@ export function KanbanBoard({ view, workspaceId }: KanbanBoardProps) {
                                 e,
                               )
                             }
-                            className="p-1 rounded bg-[#e0f8ff] dark:bg-[#005174]/40 hover:bg-[#c2efff] text-[#0092d6] font-bold"
+                            className="p-1 rounded bg-[#e0e7f8] dark:bg-[#0a2667]/40 hover:bg-[#c2efff] text-[#113fa9] font-bold"
                             title="Mover a siguiente columna"
                           >
                             <ArrowRight className="w-3 h-3" />
@@ -744,7 +706,7 @@ export function KanbanBoard({ view, workspaceId }: KanbanBoardProps) {
                     columnId: e.target.value as 'todo' | 'in_progress' | 'done',
                   })
                 }
-                className="w-full text-xs font-medium px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#1a202c] text-gray-900 dark:text-gray-100 outline-none focus:ring-2 focus:ring-[#00bcf0]"
+                className="w-full text-xs font-medium px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#191919] text-gray-900 dark:text-gray-100 outline-none focus:ring-2 focus:ring-[#144ac7]"
               >
                 <option value="todo">Por hacer</option>
                 <option value="in_progress">En progreso</option>
@@ -764,7 +726,7 @@ export function KanbanBoard({ view, workspaceId }: KanbanBoardProps) {
                     priority: e.target.value as 'low' | 'medium' | 'high',
                   })
                 }
-                className="w-full text-xs font-medium px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#1a202c] text-gray-900 dark:text-gray-100 outline-none focus:ring-2 focus:ring-[#00bcf0]"
+                className="w-full text-xs font-medium px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#191919] text-gray-900 dark:text-gray-100 outline-none focus:ring-2 focus:ring-[#144ac7]"
               >
                 <option value="low">Baja</option>
                 <option value="medium">Media</option>
@@ -781,9 +743,10 @@ export function KanbanBoard({ view, workspaceId }: KanbanBoardProps) {
               </label>
               <Input
                 id="edit-card-assignee"
+                type="email"
                 value={editFormData.assignee || ''}
                 onChange={(e) => setEditFormData({ ...editFormData, assignee: e.target.value })}
-                placeholder="Ej: Rodrigo"
+                placeholder="correo@ejemplo.com"
               />
             </div>
 
@@ -807,7 +770,7 @@ export function KanbanBoard({ view, workspaceId }: KanbanBoardProps) {
                 type="date"
                 value={editFormData.dueDate || ''}
                 onChange={(e) => setEditFormData({ ...editFormData, dueDate: e.target.value })}
-                className="w-full text-xs font-medium px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#1a202c] text-gray-900 dark:text-gray-100 outline-none focus:ring-2 focus:ring-[#00bcf0]"
+                className="w-full text-xs font-medium px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#191919] text-gray-900 dark:text-gray-100 outline-none focus:ring-2 focus:ring-[#144ac7]"
               />
             </div>
           </div>
@@ -822,7 +785,7 @@ export function KanbanBoard({ view, workspaceId }: KanbanBoardProps) {
               value={editFormData.description || ''}
               onChange={(e) => setEditFormData({ ...editFormData, description: e.target.value })}
               placeholder="Añade contexto adicional, requerimientos técnicos o pasos para completar esta tarea..."
-              className="w-full text-xs font-normal p-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#1a202c] text-gray-900 dark:text-gray-100 outline-none focus:ring-2 focus:ring-[#00bcf0] resize-y"
+              className="w-full text-xs font-normal p-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#191919] text-gray-900 dark:text-gray-100 outline-none focus:ring-2 focus:ring-[#144ac7] resize-y"
             />
           </div>
 
