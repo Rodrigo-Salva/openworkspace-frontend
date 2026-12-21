@@ -42,17 +42,17 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center p-4 bg-[#F7F8FC] dark:bg-[#1a202c]">
-      <div className="w-full max-w-[380px] bg-white dark:bg-[#232b38] rounded-2xl shadow-lg border border-[#1F232918] dark:border-[#384967] p-8">
+    <div className="min-h-screen w-full flex items-center justify-center p-4 bg-[#F7F8FC] dark:bg-[#191919]">
+      <div className="w-full max-w-[380px] bg-white dark:bg-[#202020] rounded-2xl shadow-lg border border-[#1F232918] dark:border-[#373737] p-8">
         {/* Brand Logo & Header */}
         <div className="text-center mb-6">
           <div className="inline-flex w-12 h-12 rounded-xl bg-transparent items-center justify-center mb-2">
-            <img src="/openworkspace.svg" alt="OpenWorkspace Logo" className="w-10 h-10 object-contain" />
+            <img src="/worksabero-icon.png" alt="WorkSabero Logo" className="w-10 h-10 object-contain" />
           </div>
-          <h1 className="text-xl font-bold text-[#333333] dark:text-[#e2e9f2] tracking-tight">
-            Welcome to OpenWorkspace
+          <h1 className="text-xl font-bold text-[#333333] dark:text-[#e9e9e7] tracking-tight">
+            Welcome to WorkSabero
           </h1>
-          <p className="text-xs text-[#828282] dark:text-[#87a0bf] mt-1">
+          <p className="text-xs text-[#828282] dark:text-[#9b9b9b] mt-1">
             Tu espacio de trabajo colaborativo seguro y privado
           </p>
         </div>
@@ -128,7 +128,7 @@ export default function LoginPage() {
                 <div className="flex justify-end mt-1.5">
                   <Link
                     href="/recover"
-                    className="text-[11px] text-[#0092d6] dark:text-[#52d1f4] hover:underline"
+                    className="text-[11px] text-[#113fa9] dark:text-[#5179d6] hover:underline"
                   >
                     ¿Olvidaste tu contraseña?
                   </Link>
@@ -144,12 +144,12 @@ export default function LoginPage() {
         )}
 
         {/* Footer Link */}
-        <div className="mt-8 pt-6 border-t border-[#1F232914] dark:border-[#384967] text-center">
-          <p className="text-xs text-[#828282] dark:text-[#87a0bf]">
+        <div className="mt-8 pt-6 border-t border-[#1F232914] dark:border-[#373737] text-center">
+          <p className="text-xs text-[#828282] dark:text-[#9b9b9b]">
             ¿No tienes una cuenta aún?{' '}
             <Link
               href="/signup"
-              className="font-semibold text-[#0092d6] dark:text-[#52d1f4] hover:underline"
+              className="font-semibold text-[#113fa9] dark:text-[#5179d6] hover:underline"
             >
               Regístrate gratis
             </Link>

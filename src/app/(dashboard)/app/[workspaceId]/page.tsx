@@ -41,7 +41,7 @@ export default function WorkspaceHomePage() {
   return (
     <div className="max-w-5xl mx-auto px-8 py-12">
       {/* Welcome Hero Banner */}
-      <div className="bg-gradient-to-r from-brand-600 via-indigo-600 to-purple-600 rounded-3xl p-8 text-white shadow-xl shadow-brand-500/10 mb-10 relative overflow-hidden">
+      <div className="bg-gradient-to-r from-brand-700 via-brand-600 to-red-600 rounded-3xl p-8 text-white shadow-xl shadow-brand-500/10 mb-10 relative overflow-hidden">
         <div className="absolute right-0 top-0 bottom-0 opacity-10 pointer-events-none flex items-center pr-10 text-9xl">
           🚀
         </div>

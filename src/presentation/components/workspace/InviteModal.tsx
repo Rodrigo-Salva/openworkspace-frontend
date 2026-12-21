@@ -121,7 +121,7 @@ export function InviteModal({ isOpen, onClose, workspaceId, workspaceName }: Inv
         <select
           value={roleId}
           onChange={(e) => setRoleId(Number(e.target.value))}
-          className="text-sm px-2.5 py-2 border border-[var(--line-border,#bdbdbd)] dark:border-[#59647a] rounded-lg bg-white dark:bg-[#1a202c] text-[#21232a] dark:text-[#e2e9f2] focus:outline-none focus:ring-2 focus:ring-[#00bcf0]"
+          className="text-sm px-2.5 py-2 border border-[var(--line-border,#bdbdbd)] dark:border-[#4d4d4d] rounded-lg bg-white dark:bg-[#191919] text-[#21232a] dark:text-[#e9e9e7] focus:outline-none focus:ring-2 focus:ring-[#144ac7]"
         >
           {ROLE_OPTIONS.map((r) => (
             <option key={r.value} value={r.value}>

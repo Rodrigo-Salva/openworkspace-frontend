@@ -18,7 +18,7 @@ export function AiChatPanel() {
       messageId: 'welcome',
       chatId: 'default',
       content:
-        '¡Hola! Soy tu asistente de IA en OpenWorkspace. Puedo responder preguntas sobre tus documentos, resumir notas o ayudarte a redactar contenido.',
+        '¡Hola! Soy tu asistente de IA en WorkSabero. Puedo responder preguntas sobre tus documentos, resumir notas o ayudarte a redactar contenido.',
       author: { role: 'assistant' },
     },
   ]);
@@ -82,24 +82,24 @@ export function AiChatPanel() {
   };
 
   return (
-    <aside className="w-80 h-screen bg-white dark:bg-[#1a202c] border-l border-[#1F232918] dark:border-[#384967] flex flex-col z-20 shadow-xl shrink-0 animate-in slide-in-from-right duration-200">
+    <aside className="w-80 h-screen bg-white dark:bg-[#191919] border-l border-[#1F232918] dark:border-[#373737] flex flex-col z-20 shadow-xl shrink-0 animate-in slide-in-from-right duration-200">
       {/* Header */}
-      <div className="p-3.5 border-b border-[#1F232914] dark:border-[#384967] flex items-center justify-between bg-[#F7F8FC] dark:bg-[#232b38]">
+      <div className="p-3.5 border-b border-[#1F232914] dark:border-[#373737] flex items-center justify-between bg-[#F7F8FC] dark:bg-[#202020]">
         <div className="flex items-center gap-2">
-          <div className="p-1.5 bg-[#00bcf0] text-white rounded-lg shadow-sm">
+          <div className="p-1.5 bg-[#144ac7] text-white rounded-lg shadow-sm">
             <Sparkles className="w-4 h-4" />
           </div>
           <div>
-            <h3 className="text-xs font-bold text-[#333333] dark:text-[#e2e9f2]">
+            <h3 className="text-xs font-bold text-[#333333] dark:text-[#e9e9e7]">
               Asistente con IA
             </h3>
-            <p className="text-[10px] text-[#828282] dark:text-[#87a0bf]">OpenWorkspace Smart Chat</p>
+            <p className="text-[10px] text-[#828282] dark:text-[#9b9b9b]">WorkSabero Smart Chat</p>
           </div>
         </div>
 
         <button
           onClick={toggleAiChat}
-          className="p-1 rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-[#1F23290D] dark:hover:bg-[#2b394c] transition-colors"
+          className="p-1 rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-[#1F23290D] dark:hover:bg-[#2f2f2f] transition-colors"
         >
           <X className="w-4 h-4" />
         </button>
@@ -118,7 +118,7 @@ export function AiChatPanel() {
                 className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-xs font-bold ${
                   isUser
                     ? 'bg-gray-800 text-white dark:bg-gray-700'
-                    : 'bg-[#00bcf0] text-white'
+                    : 'bg-[#144ac7] text-white'
                 }`}
               >
                 {isUser ? <UserIcon className="w-3.5 h-3.5" /> : <Bot className="w-3.5 h-3.5" />}
@@ -127,8 +127,8 @@ export function AiChatPanel() {
               <div
                 className={`text-xs p-3 rounded-xl max-w-[82%] leading-relaxed ${
                   isUser
-                    ? 'bg-[#00bcf0] text-white rounded-tr-none shadow-xs'
-                    : 'bg-[#F7F8FC] dark:bg-[#232b38] text-[#333333] dark:text-[#e2e9f2] rounded-tl-none border border-[#1F232914] dark:border-[#384967]'
+                    ? 'bg-[#144ac7] text-white rounded-tr-none shadow-xs'
+                    : 'bg-[#F7F8FC] dark:bg-[#202020] text-[#333333] dark:text-[#e9e9e7] rounded-tl-none border border-[#1F232914] dark:border-[#373737]'
                 }`}
               >
                 {m.content}

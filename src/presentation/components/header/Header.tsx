@@ -110,9 +110,9 @@ export function Header() {
           onClick={toggleAiChat}
           size="sm"
           variant="outline"
-          className="text-xs text-[#0092d6] border-[#00bcf0]/30 hover:bg-[#e0f8ff]/50 gap-1.5"
+          className="text-xs text-[#113fa9] border-[#144ac7]/30 hover:bg-[#e0e7f8]/50 gap-1.5"
         >
-          <Sparkles className="w-3.5 h-3.5 text-[#00bcf0]" />
+          <Sparkles className="w-3.5 h-3.5 text-[#144ac7]" />
           <span className="hidden sm:inline">Chat IA</span>
         </Button>
 
@@ -128,7 +128,7 @@ export function Header() {
               localStorage.setItem('theme', 'light');
             }
           }}
-          className="p-1.5 rounded-lg text-[#828282] hover:text-[#333333] dark:hover:text-[#e2e9f2] hover:bg-[#1F23290D] dark:hover:bg-[#2b394c] transition-colors"
+          className="p-1.5 rounded-lg text-[#828282] hover:text-[#333333] dark:hover:text-[#e9e9e7] hover:bg-[#1F23290D] dark:hover:bg-[#2f2f2f] transition-colors"
           title="Cambiar tema claro/oscuro"
         >
           <svg className="w-4 h-4 dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">

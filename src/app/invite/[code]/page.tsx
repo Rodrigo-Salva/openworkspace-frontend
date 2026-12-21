@@ -66,18 +66,18 @@ export default function AcceptInvitationPage() {
     isAuthenticated && invite && user?.email && user.email.toLowerCase() !== invite.email.toLowerCase();
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center p-4 bg-[#F7F8FC] dark:bg-[#1a202c]">
-      <div className="w-full max-w-[420px] bg-white dark:bg-[#232b38] rounded-2xl shadow-xl border border-[#1F232918] dark:border-[#384967] p-8 text-center space-y-6">
-        <div className="inline-flex w-14 h-14 rounded-2xl bg-[#e0f8ff] dark:bg-[#005174]/40 text-[#00bcf0] items-center justify-center mx-auto shadow-sm">
-          <Layers className="w-7 h-7 text-[#00bcf0]" />
+    <div className="min-h-screen w-full flex items-center justify-center p-4 bg-[#F7F8FC] dark:bg-[#191919]">
+      <div className="w-full max-w-[420px] bg-white dark:bg-[#202020] rounded-2xl shadow-xl border border-[#1F232918] dark:border-[#373737] p-8 text-center space-y-6">
+        <div className="inline-flex w-14 h-14 rounded-2xl bg-[#e0e7f8] dark:bg-[#0a2667]/40 text-[#144ac7] items-center justify-center mx-auto shadow-sm">
+          <Layers className="w-7 h-7 text-[#144ac7]" />
         </div>
 
         {isLoadingInfo || isAuthLoading ? (
-          <p className="text-xs text-[#828282] dark:text-[#87a0bf]">Cargando invitación...</p>
+          <p className="text-xs text-[#828282] dark:text-[#9b9b9b]">Cargando invitación...</p>
         ) : loadError || !invite ? (
           <div>
-            <h1 className="text-xl font-bold text-[#333333] dark:text-[#e2e9f2]">Invitación inválida</h1>
-            <p className="text-xs text-[#828282] dark:text-[#87a0bf] mt-1.5 leading-relaxed flex items-center justify-center gap-1.5">
+            <h1 className="text-xl font-bold text-[#333333] dark:text-[#e9e9e7]">Invitación inválida</h1>
+            <p className="text-xs text-[#828282] dark:text-[#9b9b9b] mt-1.5 leading-relaxed flex items-center justify-center gap-1.5">
               <AlertTriangle className="w-3.5 h-3.5 text-red-500" />
               {loadError}
             </p>
@@ -85,26 +85,26 @@ export default function AcceptInvitationPage() {
         ) : (
           <>
             <div>
-              <h1 className="text-xl font-bold text-[#333333] dark:text-[#e2e9f2]">
+              <h1 className="text-xl font-bold text-[#333333] dark:text-[#e9e9e7]">
                 Invitación a Espacio de Trabajo
               </h1>
-              <p className="text-xs text-[#828282] dark:text-[#87a0bf] mt-1.5 leading-relaxed">
+              <p className="text-xs text-[#828282] dark:text-[#9b9b9b] mt-1.5 leading-relaxed">
                 <strong>{invite.inviterName}</strong> te invitó a colaborar en{' '}
-                <strong>&ldquo;{invite.workspaceName}&rdquo;</strong> en OpenWorkspace.
+                <strong>&ldquo;{invite.workspaceName}&rdquo;</strong> en WorkSabero.
               </p>
             </div>
 
-            <div className="p-4 bg-[#F7F8FC] dark:bg-[#1a202c] rounded-xl border border-[#1F232914] dark:border-[#384967] text-left text-xs space-y-2">
+            <div className="p-4 bg-[#F7F8FC] dark:bg-[#191919] rounded-xl border border-[#1F232914] dark:border-[#373737] text-left text-xs space-y-2">
               <div className="flex justify-between">
-                <span className="text-[#828282] dark:text-[#87a0bf]">Invitación para:</span>
-                <span className="font-mono font-semibold text-[#0092d6] dark:text-[#52d1f4]">
+                <span className="text-[#828282] dark:text-[#9b9b9b]">Invitación para:</span>
+                <span className="font-mono font-semibold text-[#113fa9] dark:text-[#5179d6]">
                   {invite.email}
                 </span>
               </div>
               {isAuthenticated && (
-                <div className="flex justify-between border-t border-[#1F232910] dark:border-[#384967] pt-2">
-                  <span className="text-[#828282] dark:text-[#87a0bf]">Conectado como:</span>
-                  <span className="font-semibold text-[#333333] dark:text-[#e2e9f2] truncate max-w-[180px]">
+                <div className="flex justify-between border-t border-[#1F232910] dark:border-[#373737] pt-2">
+                  <span className="text-[#828282] dark:text-[#9b9b9b]">Conectado como:</span>
+                  <span className="font-semibold text-[#333333] dark:text-[#e9e9e7] truncate max-w-[180px]">
                     {user?.email}
                   </span>
                 </div>
