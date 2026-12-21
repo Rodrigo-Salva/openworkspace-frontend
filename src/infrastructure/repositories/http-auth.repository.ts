@@ -20,6 +20,7 @@ export class HttpAuthRepository implements IAuthRepository {
         name: data.user.user_metadata?.name || data.user.email.split('@')[0],
         avatarUrl: data.user.user_metadata?.avatar_url,
         createdAt: data.user.created_at,
+        isAdmin: !!data.user.app_metadata?.is_admin,
       },
     };
 
@@ -47,6 +48,7 @@ export class HttpAuthRepository implements IAuthRepository {
         name: data.user.user_metadata?.name || name,
         avatarUrl: data.user.user_metadata?.avatar_url,
         createdAt: data.user.created_at,
+        isAdmin: !!data.user.app_metadata?.is_admin,
       },
     };
 
@@ -75,6 +77,7 @@ export class HttpAuthRepository implements IAuthRepository {
       name: data.user_metadata?.name || data.email.split('@')[0],
       avatarUrl: data.user_metadata?.avatar_url,
       createdAt: data.created_at,
+      isAdmin: !!data.app_metadata?.is_admin,
     };
     tokenStorage.setUser(user);
     return user;

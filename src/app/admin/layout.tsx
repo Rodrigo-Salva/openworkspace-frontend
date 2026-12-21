@@ -12,28 +12,31 @@ export default function AdminLayout({
   children: React.ReactNode;
 }) {
   const router = useRouter();
-  const { isAuthenticated, isLoading, initialize } = useAuthStore();
+  const { user, isAuthenticated, isLoading, initialize } = useAuthStore();
 
   useEffect(() => {
     initialize();
   }, [initialize]);
 
   useEffect(() => {
-    if (!isLoading && !isAuthenticated) {
+    if (isLoading) return;
+    if (!isAuthenticated) {
       router.replace('/login');
+    } else if (!user?.isAdmin) {
+      router.replace('/');
     }
-  }, [isLoading, isAuthenticated, router]);
+  }, [isLoading, isAuthenticated, user, router]);
 
-  if (isLoading || !isAuthenticated) {
+  if (isLoading || !isAuthenticated || !user?.isAdmin) {
     return (
-      <div className="h-screen w-full flex items-center justify-center bg-[#F7F8FC] dark:bg-[#1a202c]">
-        <Spinner className="w-8 h-8 text-[#00bcf0]" />
+      <div className="h-screen w-full flex items-center justify-center bg-[#F7F8FC] dark:bg-[#191919]">
+        <Spinner className="w-8 h-8 text-[#144ac7]" />
       </div>
     );
   }
 
   return (
-    <div className="flex h-screen w-full bg-[var(--bg-body,#ffffff)] dark:bg-[#1a202c] overflow-hidden">
+    <div className="flex h-screen w-full bg-[var(--bg-body,#ffffff)] dark:bg-[#191919] overflow-hidden">
       {/* Admin Sidebar */}
       <AdminSidebar />
 

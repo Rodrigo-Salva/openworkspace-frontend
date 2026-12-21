@@ -4,6 +4,7 @@ export interface User {
   name: string;
   avatarUrl?: string;
   createdAt: string;
+  isAdmin: boolean;
 }
 
 export interface AuthTokens {
