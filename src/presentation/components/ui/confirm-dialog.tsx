@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AlertTriangle, AlertCircle, Trash2, HelpCircle, X } from 'lucide-react';
 import { Button } from './button';
 
@@ -25,6 +26,12 @@ export function ConfirmDialog({
   onConfirm,
   onCancel,
 }: ConfirmDialogProps) {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (!isOpen) return;
@@ -40,7 +47,7 @@ export function ConfirmDialog({
     };
   }, [isOpen, onCancel]);
 
-  if (!isOpen) return null;
+  if (!isOpen || !mounted) return null;
 
   const getVariantStyles = () => {
     switch (variant) {
@@ -59,8 +66,8 @@ export function ConfirmDialog({
       case 'info':
       default:
         return {
-          icon: <AlertCircle className="w-5 h-5 text-[#0092d6] dark:text-[#52d1f4]" />,
-          iconBg: 'bg-[#e0f8ff] dark:bg-[#005174]/40',
+          icon: <AlertCircle className="w-5 h-5 text-[#113fa9] dark:text-[#5179d6]" />,
+          iconBg: 'bg-[#e0e7f8] dark:bg-[#0a2667]/40',
           confirmBtnVariant: 'primary' as const,
         };
     }
@@ -68,7 +75,7 @@ export function ConfirmDialog({
 
   const { icon, iconBg, confirmBtnVariant } = getVariantStyles();
 
-  return (
+  return createPortal(
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Backdrop */}
       <div
@@ -77,7 +84,7 @@ export function ConfirmDialog({
       />
 
       {/* Dialog box */}
-      <div className="relative w-full max-w-md bg-white dark:bg-[#232b38] rounded-2xl shadow-2xl border border-gray-200 dark:border-[#384967] p-6 overflow-hidden z-10 transition-all transform scale-100">
+      <div className="relative w-full max-w-md bg-white dark:bg-[#202020] rounded-2xl shadow-2xl border border-gray-200 dark:border-[#373737] p-6 overflow-hidden z-10 transition-all transform scale-100">
         <div className="flex items-start gap-4">
           <div
             className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${iconBg}`}
@@ -116,6 +123,7 @@ export function ConfirmDialog({
           </Button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
